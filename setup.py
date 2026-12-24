@@ -25,32 +25,35 @@ setup(
     long_description_content_type="text/markdown",
     classifiers=[
         "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
     ],
-    python_requires=">=3.8, <3.10",
+    python_requires=">=3.10",
     install_requires=[
         "matplotlib",
-        "numpy>=1.15,<2.0",
+        "numpy>=1.15",
         "scipy>=1.10",
-        "pandas<=1.5.3",
-        "plotnine>=0.8.0",
+        "pandas",
+        "plotnine>=0.15",
         "scipy",
         "toolz",
         "networkx",
     ],
     extras_require={
-        "matminer": ["pymatgen==2021.2.8.1", "matminer"],
+        "matminer": ["pymatgen", "matminer"],
         "sklearn": ["scikit-learn"],
         "statsmodels": ["statsmodels"],
-        "pyDOE2": ["pyDOE2"],
+        "pyDOE3": ["pyDOE3"],
+        "pyDOE2": ["pyDOE3"], # Legacy name; pyDOE2 is unmaintained
         "umap": ["umap-learn"],
+        # NOTE: matminer is omitted from dev; it pins pandas<3 and is
+        # not exercised by the test suite
         "dev": [
-            "pymatgen==2021.2.8.1",
-            "matminer",
             "scikit-learn",
             "statsmodels",
-            "pyDOE2",
+            "pyDOE3",
             "umap-learn",
         ],
     }

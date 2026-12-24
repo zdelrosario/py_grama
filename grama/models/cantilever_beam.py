@@ -3,7 +3,7 @@ __all__ = ["make_cantilever_beam"]
 from grama import cp_bounds, cp_copula_independence, cp_vec_function, cp_marginals, \
     Model, df_make
 from collections import OrderedDict as od
-from numpy import sqrt, array, Inf, float64
+from numpy import sqrt, array, inf as Inf, float64
 from scipy.stats import norm
 
 

@@ -24,11 +24,11 @@ class TestReshape(unittest.TestCase):
         )
 
     def test_arrange(self):
-        df = (
-            data.df_diamonds.groupby("cut")
-            .apply(arrange_apply_helperfunc)
-            .reset_index(drop=True)
-        )
+        # Build groupwise result manually; pandas>=3 `groupby.apply()` drops
+        # the grouping column
+        df = pd.concat(
+            [arrange_apply_helperfunc(g) for _, g in data.df_diamonds.groupby("cut")]
+        ).reset_index(drop=True)
         d = (
             data.df_diamonds
             >> gr.tf_group_by("cut")

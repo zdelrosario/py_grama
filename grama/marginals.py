@@ -15,7 +15,7 @@ import copy
 import warnings
 from grama import make_symbolic
 from abc import ABC, abstractmethod
-from numpy import zeros, array, Inf, concatenate, sqrt
+from numpy import zeros, array, inf as Inf, concatenate, sqrt
 from numpy import min as npmin
 from numpy import max as npmax
 from numpy.random import uniform as runif
@@ -32,7 +32,7 @@ from scipy.stats import alpha, anglit, arcsine, argus, beta, betaprime, \
     levy_l, levy_stable, logistic, loggamma, loglaplace, lognorm, lomax, \
     maxwell, mielke, moyal, nakagami, ncx2, ncf, nct, norm, norminvgauss, \
     pareto, pearson3, powerlaw, powerlognorm, powernorm, rdist, rayleigh, \
-    rice, recipinvgauss, skewnorm, t, trapz, triang, truncexpon, truncnorm, \
+    rice, recipinvgauss, skewnorm, t, trapezoid, triang, truncexpon, truncnorm, \
     tukeylambda, uniform, vonmises, vonmises_line, wald, weibull_min, \
     weibull_max, wrapcauchy
 
@@ -125,7 +125,8 @@ valid_dist = {
     "recipinvgauss": recipinvgauss,
     "skewnorm": skewnorm,
     "t": t,
-    "trapz": trapz,
+    "trapezoid": trapezoid,
+    "trapz": trapezoid, # Legacy alias; removed from scipy
     "triang": triang,
     "truncexpon": truncexpon,
     "truncnorm": truncnorm,
@@ -227,6 +228,7 @@ param_dist = {
     "semicircular": ["loc", "scale"],
     "skewnorm": ["a", "loc", "scale"],
     "t": ["df", "loc", "scale"],
+    "trapezoid": ["c", "d", "loc", "scale"],
     "trapz": ["c", "d", "loc", "scale"],
     "triang": ["c", "loc", "scale"],
     "truncexpon": ["b", "loc", "scale"],
@@ -523,9 +525,9 @@ class MarginalTruncated(Marginal):
         if (self.lo is not None) and (self.up is not None):
             s_trunc = "truncated to [{0:}, {1:}]".format(round(self.lo, dig), round(self.up, dig))
         elif self.lo is not None:
-            s_trunc = "truncated to [{0:}, +\infty)".format(round(self.lo, dig))
+            s_trunc = "truncated to [{0:}, +\\infty)".format(round(self.lo, dig))
         elif self.up is not None:
-            s_trunc = "truncated to (+\infty, {0:}]".format(round(self.up, dig))
+            s_trunc = "truncated to (+\\infty, {0:}]".format(round(self.up, dig))
 
         return s_base + " " + s_trunc
 
@@ -901,7 +903,7 @@ def marg_trunc(marg, lo=None, up=None, **kwargs):
 
     Kwargs:
         lo (float or None): Lower bound for truncation; None indicates no lower bound (-\infty)
-        up (float or None): Upper bound for truncation; None indicates no upper bound (+\infty)
+        up (float or None): Upper bound for truncation; None indicates no upper bound (+\\infty)
 
     Returns:
         gr.MarginalTruncated: Truncated distribution

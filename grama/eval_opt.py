@@ -9,7 +9,7 @@ from grama import add_pipe, pipe, custom_formatwarning, df_make, \
     eval_df, eval_nominal, eval_sample, comp_marginals, \
     comp_copula_independence, tran_outer
 from grama.eval_defaults import invariants_eval_model, invariants_eval_df
-from numpy import Inf, isfinite
+from numpy import inf as Inf, isfinite
 from numpy.random import seed as setseed
 from pandas import DataFrame, concat
 from scipy.optimize import minimize

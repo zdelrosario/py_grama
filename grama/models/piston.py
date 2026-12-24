@@ -2,7 +2,7 @@ __all__ = ["make_piston", "make_piston_rand"]
 
 from grama import cp_bounds, cp_copula_independence, cp_vec_function, cp_marginals, \
     Model, df_make, marg_mom
-from numpy import sqrt, array, Inf, float64, pi
+from numpy import sqrt, array, inf as Inf, float64, pi
 
 
 def make_piston():

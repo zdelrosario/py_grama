@@ -6,7 +6,7 @@ from collections import OrderedDict as od
 from context import core
 from context import grama as gr
 from context import models
-from pyDOE2 import lhs
+from pyDOE3 import lhs
 
 DF = gr.Intention()
 

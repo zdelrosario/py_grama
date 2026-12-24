@@ -16,7 +16,7 @@ __all__ = [
 
 import re
 from grama import make_symbolic, pipe, valid_dist, param_dist, dfdelegate
-from numpy import NaN, isnan
+from numpy import nan as NaN, isnan
 from pandas import Series
 
 
@@ -282,7 +282,7 @@ def str_to_upper(string):
 
 
 def _snake_case(s):
-    return re.sub("\s+", "_", s)
+    return re.sub(r"\s+", "_", s)
 
 
 @make_symbolic

@@ -20,7 +20,7 @@ from grama import pipe, valid_dist, param_dist
 from .tools import tran_outer
 from abc import ABC, abstractmethod
 from itertools import chain
-from numpy import ones, zeros, triu_indices, eye, array, Inf, NaN, sqrt, \
+from numpy import ones, zeros, triu_indices, eye, array, inf as Inf, nan as NaN, sqrt, \
     dot, diag, isfinite, prod, exp
 from numpy import min as npmin
 from numpy import max as npmax
@@ -659,7 +659,7 @@ class Density:
         Ignores dependence structure.
 
         Args:
-            df_prval (DataFrame): Values \in [0,1]
+            df_prval (DataFrame): Values \\in [0,1]
 
         Returns:
             DataFrame: Variable samples (quantiles)
@@ -703,7 +703,7 @@ class Density:
         structure.
 
         Args:
-            df_sample (DataFrame): Values \in [0,1]
+            df_sample (DataFrame): Values \\in [0,1]
 
         Returns:
             DataFrame: Variable samples (quantiles)

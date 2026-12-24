@@ -8,7 +8,7 @@ __all__ = ["make_composite_plate_tension"]
 import itertools
 from grama import CopulaIndependence, Density, Domain, Function, \
     MarginalNamed, Model
-from numpy import pi, sqrt, cos, sin, array, dot, zeros, reshape, Inf, tile
+from numpy import pi, sqrt, cos, sin, array, dot, zeros, reshape, inf as Inf, tile
 from numpy import abs as npabs
 from numpy import sum as npsum
 from numpy.linalg import solve, inv
@@ -179,10 +179,10 @@ def uniaxial_stresses(Param, Theta, T):
               = [t_1, ..., t_k]
     Returns
         Stresses = state of stress in each lamina
-                 = [[\sigma_11, \sigma_22, \sigma_12]_1
+                 = [[\\sigma_11, \\sigma_22, \\sigma_12]_1
                                  . . .
 
-                 =  [\sigma_11, \sigma_22, \sigma_12]_k]
+                 =  [\\sigma_11, \\sigma_22, \\sigma_12]_k]
     """
     ## Solve for state of strain with uniaxial loading
     Ab = make_A(Param, Theta, T)

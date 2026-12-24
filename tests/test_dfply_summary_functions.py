@@ -42,7 +42,7 @@ class TestSummaryFcn(unittest.TestCase):
             data.df_shewhart
             >> gr.tf_summarize(m=gr.skew(X.tensile_strength))
         )
-        self.assertTrue(df_truth.equals(df_res))
+        pd.testing.assert_frame_equal(df_truth, df_res)
 
     def test_kurt(self):
         df_truth = pd.DataFrame({"m": [2.605643942300021]})
@@ -50,7 +50,7 @@ class TestSummaryFcn(unittest.TestCase):
             data.df_shewhart
             >> gr.tf_summarize(m=gr.kurt(X.tensile_strength))
         )
-        self.assertTrue(df_truth.equals(df_res))
+        pd.testing.assert_frame_equal(df_truth, df_res)
 
     def test_first(self):
         df = data.df_diamonds >> gr.tf_select(X.cut, X.x) >> gr.tf_head(5)

@@ -8,7 +8,7 @@ __all__ = [
 from grama import add_pipe, pipe, custom_formatwarning
 from grama.eval_defaults import invariants_eval_model, invariants_eval_df
 from .eval_defaults import eval_df
-from numpy import array, argmin, ones, eye, zeros, sqrt, NaN, max
+from numpy import array, argmin, ones, eye, zeros, sqrt, nan as NaN, max
 from numpy.linalg import norm as length
 from numpy.random import multivariate_normal
 from pandas import DataFrame, concat

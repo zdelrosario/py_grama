@@ -5,7 +5,7 @@ __all__ = [
 
 from grama import add_pipe, pipe
 from itertools import chain, combinations
-from numpy import all, number, sum, zeros, empty, NaN
+from numpy import all, number, sum, zeros, empty, nan as NaN
 from pandas import concat, DataFrame
 from scipy.special import comb
 from toolz import curry

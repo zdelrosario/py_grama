@@ -3,7 +3,7 @@ import unittest
 
 from context import grama as gr
 from context import data
-from numpy import NaN, random
+from numpy import nan as NaN, random
 from pandas import DataFrame, RangeIndex
 from pandas.testing import assert_frame_equal
 

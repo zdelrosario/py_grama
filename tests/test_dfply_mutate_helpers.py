@@ -4,7 +4,7 @@ from context import grama as gr
 from context import data
 
 from pandas import Series
-from numpy import NaN, arange
+from numpy import nan as NaN, arange
 from numpy.random import shuffle
 from scipy.stats import norm
 

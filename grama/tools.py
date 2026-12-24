@@ -39,7 +39,7 @@ from scipy.stats import alpha, anglit, arcsine, argus, beta, betaprime, \
     levy_l, levy_stable, logistic, loggamma, loglaplace, lognorm, lomax, \
     maxwell, mielke, moyal, nakagami, ncx2, ncf, nct, norm, norminvgauss, \
     pareto, pearson3, powerlaw, powerlognorm, powernorm, rdist, rayleigh, \
-    rice, recipinvgauss, skewnorm, t, trapz, triang, truncexpon, truncnorm, \
+    rice, recipinvgauss, skewnorm, t, trapezoid, triang, truncexpon, truncnorm, \
     tukeylambda, uniform, vonmises, vonmises_line, wald, weibull_min, \
     weibull_max, wrapcauchy
 from toolz import curry
@@ -133,7 +133,8 @@ valid_dist = {
     "recipinvgauss": recipinvgauss,
     "skewnorm": skewnorm,
     "t": t,
-    "trapz": trapz,
+    "trapezoid": trapezoid,
+    "trapz": trapezoid, # Legacy alias; removed from scipy
     "triang": triang,
     "truncexpon": truncexpon,
     "truncnorm": truncnorm,
@@ -235,6 +236,7 @@ param_dist = {
     "semicircular": ["loc", "scale"],
     "skewnorm": ["a", "loc", "scale"],
     "t": ["df", "loc", "scale"],
+    "trapezoid": ["c", "d", "loc", "scale"],
     "trapz": ["c", "d", "loc", "scale"],
     "triang": ["c", "loc", "scale"],
     "truncexpon": ["b", "loc", "scale"],
