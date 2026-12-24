@@ -437,8 +437,10 @@ def plot_hists(df, out=None, color="full", **kwargs):
         geom_histogram,
         ggplot,
         labs,
+        scale_x_continuous,
         theme,
     )
+    from mizani.breaks import breaks_extended
 
     if out is None:
         raise ValueError("Must provide input columns list as keyword out")
@@ -453,8 +455,12 @@ def plot_hists(df, out=None, color="full", **kwargs):
         >> ggplot(aes("value"))
         + geom_histogram(bins=30)
         + facet_wrap("var", scales="free")
+        # Few x-breaks per panel, so tick labels don't collide
+        + scale_x_continuous(breaks=breaks_extended(n=3))
         + theme_grama()
-        + theme(panel_spacing=0.40)
+        # NOTE: plotnine>=0.13 measures panel_spacing as a fraction of the
+        # figure size (not inches); large values squash the facet panels
+        + theme(panel_spacing=0.06)
         + labs(
             x="Output Value",
             y="Count",
