@@ -143,7 +143,7 @@ class TestModel(unittest.TestCase):
     def test_nominal(self):
         """Checks the implementation of nominal values"""
         md = gr.Model() >> gr.cp_bounds(
-            x0=[-1, +1], x1=[0.1, np.Inf], x2=[-np.Inf, -0.1],
+            x0=[-1, +1], x1=[0.1, np.inf], x2=[-np.inf, -0.1],
         )
         df_true = gr.df_make(x0=0.0, x1=+0.1, x2=-0.1)
         df_res = gr.eval_nominal(md, df_det="nom", skip=True)

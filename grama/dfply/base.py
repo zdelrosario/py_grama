@@ -11,7 +11,7 @@ import warnings
 from .. import pipe, add_pipe  # Use grama pipe to preserve metadata
 from functools import partial, wraps
 from numpy import zeros, array
-from pandas import Series, Index, DataFrame
+from pandas import Series, Index, DataFrame, concat
 
 
 def _recursive_apply(f, l):
@@ -368,9 +368,20 @@ class group_delegation(object):
         self.__doc__ = function.__doc__
 
     def _apply(self, df, *args, **kwargs):
-        grouped = df.groupby(df._grouped_by)
+        grouped_by = list(df._grouped_by)
+        grouped = df.groupby(grouped_by)
 
-        dff = grouped.apply(self.function, *args, **kwargs)
+        # NOTE: pandas>=3 drops the grouping columns from each group passed
+        # to `groupby.apply()`; iterate over groups manually to keep them,
+        # and stack results with the group keys (matching group_keys=True)
+        keys, results = [], []
+        for key, group in grouped:
+            keys.append(key)
+            results.append(self.function(group, *args, **kwargs))
+        if len(results) == 0:
+            dff = df.iloc[0:0]
+        else:
+            dff = concat(results, keys=keys, names=grouped_by)
         # Save all the metadata attributes back into the new data frame
         for field in df._metadata:
             setattr(dff, field, getattr(df, field))

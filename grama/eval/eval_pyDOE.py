@@ -1,10 +1,14 @@
 __all__ = ["eval_lhs", "ev_lhs"]
 
 try:
-    from pyDOE2 import lhs
-
+    from pyDOE3 import lhs
 except ModuleNotFoundError:
-    pass
+    try:
+        # Legacy fallback; pyDOE2 is unmaintained and does not build on
+        # recent Python versions
+        from pyDOE2 import lhs
+    except ModuleNotFoundError:
+        pass
 
 import warnings
 from grama import add_pipe, eval_df, custom_formatwarning, pipe
@@ -41,7 +45,7 @@ def eval_lhs(
     Returns:
         DataFrame: Results of evaluation or unevaluated design
     Notes:
-        - Wrapper on pyDOE.lhs
+        - Wrapper on pyDOE3.lhs
     """
 
     ## Ensure sample count is int
@@ -62,9 +66,9 @@ def eval_lhs(
         error_string = str(e)
         raise NameError(
             error_string +
-            "\n\nThis function requires the `pyDOE` package. " +
+            "\n\nThis function requires the `pyDOE3` package. " +
             "Try running the following to install the package:\n"
-            "    pip install pyDOE"
+            "    pip install pyDOE3"
         )
 
     ## Convert samples to desired marginals

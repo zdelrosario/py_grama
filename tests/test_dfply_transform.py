@@ -31,7 +31,9 @@ class testTransform(unittest.TestCase):
 
     def test_group_mutate(self):
         df = data.df_diamonds.copy()
-        df = df.groupby("cut").apply(group_mutate_helper)
+        df = pd.concat(
+            [group_mutate_helper(g) for _, g in df.groupby("cut")]
+        ).sort_index()
         d = (
             data.df_diamonds
             >> gr.tf_group_by("cut")

@@ -8,7 +8,7 @@ __all__ = [
 
 import re
 from .. import dfcurry, pipe, valid_dist, param_dist
-from numpy import NaN, isnan
+from numpy import nan as NaN, isnan
 from pandas import Series
 
 

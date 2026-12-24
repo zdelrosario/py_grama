@@ -280,7 +280,7 @@ def plot_scattermat(df, var=None, color="full"):
         color (str): Color mode; value ignored as default vis is black & white
 
     Returns:
-        ggplot: Scatterplot matrix
+        plotnine.composition.Stack: Scatterplot matrix
 
     Examples::
 
@@ -305,7 +305,6 @@ def plot_scattermat(df, var=None, color="full"):
         aes,
         annotate,
         element_text,
-        geom_blank,
         geom_density,
         geom_point,
         ggplot,
@@ -313,9 +312,8 @@ def plot_scattermat(df, var=None, color="full"):
         scale_x_continuous,
         scale_y_continuous,
         theme,
-        theme_void,
     )
-    from matplotlib import gridspec
+    from plotnine.composition import Beside, Stack
 
     if var is None:
         raise ValueError("Must provide input columns list as keyword var")
@@ -324,18 +322,11 @@ def plot_scattermat(df, var=None, color="full"):
     labels_blank = lambda v: [""] * len(v)
     breaks_min = lambda lims: (lims[0], 0.5 * (lims[0] + lims[1]), lims[1])
 
-    ## Make blank figure
-    fig = (
-        df
-        >> ggplot()
-        + geom_blank()
-        + theme_void()
-    ).draw(show=False)
-
-    gs = gridspec.GridSpec(len(var), len(var))
+    ## Build grid of plots; arranged with plotnine composition below
+    rows = []
     for i, v1 in enumerate(var):
+        row = []
         for j, v2 in enumerate(var):
-            ax = fig.add_subplot(gs[i, j])
             ## Switch labels
             if j == 0:
                 labels_y = _sci_format
@@ -395,12 +386,11 @@ def plot_scattermat(df, var=None, color="full"):
                     )
                 )
 
-            _ = p._draw_using_figure(fig, [ax])
+            row.append(p)
+        rows.append(Beside(row))
 
-
-    ## Plot
-    # NB Returning the figure causes a "double plot" in Jupyter....
-    fig.show()
+    ## Arrange plots; rendered on display like a ggplot
+    return Stack(rows)
 
 
 pt_scattermat = add_pipe(plot_scattermat)
@@ -492,7 +482,7 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
         color (str): Color mode; options: "full", "bw"
 
     Returns:
-        Seaborn scatterplot matrix
+        plotnine.composition.Stack: Scatterplot matrix
 
     Examples::
 
@@ -517,7 +507,6 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
         aes,
         annotate,
         element_text,
-        geom_blank,
         geom_point,
         ggplot,
         guides,
@@ -526,7 +515,7 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
         theme,
         theme_void,
     )
-    from matplotlib import gridspec
+    from plotnine.composition import Beside, Stack
 
     if var is None:
         raise ValueError("Must provide input columns list as keyword var")
@@ -537,18 +526,11 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
     labels_blank = lambda v: [""] * len(v)
     breaks_min = lambda lims: (lims[0], 0.5 * (lims[0] + lims[1]), lims[1])
 
-    ## Make blank figure
-    fig = (
-        df
-        >> ggplot()
-        + geom_blank()
-        + theme_void()
-    ).draw(show=False)
-
-    gs = gridspec.GridSpec(len(var), len(var))
+    ## Build grid of plots; arranged with plotnine composition below
+    rows = []
     for i, v1 in enumerate(var):
+        row = []
         for j, v2 in enumerate(var):
-            ax = fig.add_subplot(gs[i, j])
             ## Switch labels
             if j == 0:
                 labels_y = _sci_format
@@ -615,12 +597,11 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
                         )
                     )
 
-            _ = p._draw_using_figure(fig, [ax])
+            row.append(p)
+        rows.append(Beside(row))
 
-
-    ## Plot
-    # NB Returning the figure causes a "double plot" in Jupyter....
-    fig.show()
+    ## Arrange plots; rendered on display like a ggplot
+    return Stack(rows)
 
 
 pt_sinew_inputs = add_pipe(plot_sinew_inputs)

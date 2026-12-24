@@ -702,9 +702,13 @@ def corr(series1, series2, method="pearson", res="corr", nan_drop=False):
         pandas.Series: correlation coefficient
 
     """
-    if nan_drop:
-        ids = (isnan(series1) | isnan(series2))
-    else:
+    ids = (isnan(series1) | isnan(series2))
+    if not nan_drop:
+        # Recent scipy returns NaN rather than raising; raise explicitly
+        if any(ids):
+            raise ValueError(
+                "NaN values detected; use nan_drop=True to drop them"
+            )
         ids = array([False] * len(series1))
 
     if method == "pearson":

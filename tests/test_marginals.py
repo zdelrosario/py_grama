@@ -207,7 +207,7 @@ class TestMarginalTools(unittest.TestCase):
         self.assertTrue(abs(mg_trunc_lo.d(0) - mg_base.d(0) * 2) < 1e-6)
         # CDF truncated
         self.assertTrue(abs(mg_trunc_lo.p(-0.1) - 0) < 1e-6)
-        self.assertTrue(abs(mg_trunc_lo.p(+np.Inf) - 1) < 1e-6)
+        self.assertTrue(abs(mg_trunc_lo.p(+np.inf) - 1) < 1e-6)
 
         ## Upper truncation
         mg_trunc_up = gr.marg_trunc(mg_base, up=0)
@@ -219,7 +219,7 @@ class TestMarginalTools(unittest.TestCase):
         # PDF doubled for truncation at center
         self.assertTrue(abs(mg_trunc_up.d(0) - mg_base.d(0) * 2) < 1e-6)
         # CDF truncated
-        self.assertTrue(abs(mg_trunc_up.p(-np.Inf) - 0) < 1e-6)
+        self.assertTrue(abs(mg_trunc_up.p(-np.inf) - 0) < 1e-6)
         self.assertTrue(abs(mg_trunc_up.p(+0.1) - 1) < 1e-6)
 
         # Copy

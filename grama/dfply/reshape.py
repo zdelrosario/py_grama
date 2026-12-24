@@ -17,6 +17,7 @@ __all__ = [
 ]
 
 import re
+import warnings
 from .base import dfdelegate, symbolic_evaluation, flatten
 from .. import add_pipe
 from numpy import arange, nan
@@ -189,14 +190,24 @@ def convert_type(df, columns):
             out_df[col] = out_df[col].map({"True": True, "False": False})
             continue
         # numeric
+        # NOTE: errors="ignore" was removed in pandas 3; emulate it
         if to_numeric(column_values, errors="coerce").isnull().sum() == 0:
-            out_df[col] = to_numeric(out_df[col], errors="ignore")
+            try:
+                out_df[col] = to_numeric(out_df[col])
+            except (ValueError, TypeError):
+                pass
             continue
-        # datetime
-        if to_datetime(column_values, errors="coerce").isnull().sum() == 0:
-            out_df[col] = to_datetime(
-                out_df[col], errors="ignore", infer_datetime_format=True
+        # datetime; silence format-inference warnings from the probe
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            is_datetime = (
+                to_datetime(column_values, errors="coerce").isnull().sum() == 0
             )
+        if is_datetime:
+            try:
+                out_df[col] = to_datetime(out_df[col])
+            except (ValueError, TypeError):
+                pass
             continue
 
     return out_df
@@ -286,7 +297,7 @@ def tran_separate(
     df,
     column,
     into,
-    sep="[\W_]+",
+    sep=r"[\W_]+",
     remove=True,
     convert=False,
     extra="drop",
@@ -446,7 +457,8 @@ def tran_unite(df, colname, *args, **kwargs):
             lambda x: sep.join(x[~x.isnull()].map(str)), axis=1
         )
     elif na_action == "as_string":
-        df[colname] = df[to_unite].astype(str).apply(lambda x: sep.join(x), axis=1)
+        # NOTE: Map elementwise; under pandas>=3 `.astype(str)` keeps NaN
+        df[colname] = df[to_unite].apply(lambda x: sep.join(x.map(str)), axis=1)
 
     if remove:
         df.drop(to_unite, axis=1, inplace=True)

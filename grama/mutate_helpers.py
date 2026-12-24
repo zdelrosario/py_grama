@@ -29,7 +29,7 @@ __all__ = [
 ]
 
 from grama import make_symbolic, marg_fit
-from numpy import array, median, zeros, ones, NaN, arange
+from numpy import array, median, zeros, ones, nan as NaN, arange
 from numpy import argsort, argmin, argmax
 from numpy import any as npany
 from numpy import all as npall

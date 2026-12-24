@@ -1,7 +1,7 @@
 __all__ = ["make_trajectory_linear"]
 
 from grama import cp_bounds, cp_vec_function, Model, df_make
-from numpy import exp, Inf
+from numpy import exp, inf as Inf
 
 
 ## Constants

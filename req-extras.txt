@@ -1,7 +1,7 @@
 lolopy
-pymatgen==2021.2.8.1
+pymatgen
 matminer
-sklearn
+scikit-learn
 statsmodels
-pyDOE
+pyDOE3
 umap-learn

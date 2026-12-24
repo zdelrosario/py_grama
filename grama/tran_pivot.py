@@ -10,7 +10,7 @@ import re
 from grama import add_pipe, tran_select, symbolic_evaluation, \
     group_delegation, resolve_selection, Intention
 from numpy import max as npmax
-from numpy import NaN, size, where, zeros
+from numpy import nan as NaN, size, where, zeros
 from pandas import DataFrame, IndexSlice, MultiIndex, RangeIndex, Series, \
     concat, isnull, pivot, pivot_table
 from pandas.api.types import is_int64_dtype
@@ -395,11 +395,14 @@ def tran_pivot_wider (
 
         ### try pivot, if no repeats exist in data_index_clean values continue,
         ### else use pivot_table to handle repreated values
+        # NOTE: pandas>=3 treats an explicit index=None as a column label;
+        # only pass index when there are index columns
+        kw_index = {} if data_index_clean is None else {"index": data_index_clean}
         wider = pivot(
             df,
-            index=data_index_clean,
             columns=names_from,
-            values=values_from
+            values=values_from,
+            **kw_index
         )
         ### Post cleaning of leftover column and index names
         wider.columns.name = None
@@ -526,10 +529,12 @@ def split_cleanup(
         longer.rename(columns={i: v},inplace=True)
 
     # if any values are None make them NaN
+    # NOTE: Under copy-on-write (pandas 3) `.values` is read-only; assign
+    # whole columns instead of writing in place
     for i,v in enumerate(names_to):
-        for j, w in enumerate(longer[names_to[i]].values):
-            if w is None:
-                longer[names_to[i]].values[j] = NaN
+        col = longer[names_to[i]]
+        if any(w is None for w in col):
+            longer[names_to[i]] = [NaN if w is None else w for w in col]
 
     # reorder values column to the end
     longer = longer[[c for c in longer if c not in values_to] + [values_to]]
@@ -565,9 +570,11 @@ def index_to_cleanup(df, longer, data_index):
     ### repair NaN values from transformation
     for index in data_index:
         length = len(df[index])
-        for i, v in enumerate(longer[index]):
-            if isnull(longer[index].values[i]):
-                longer[index].values[i] = longer[index].values[i%length]
+        values = longer[index].to_numpy(copy=True)
+        for i in range(len(values)):
+            if isnull(values[i]):
+                values[i] = values[i%length]
+        longer[index] = values
 
     return longer
 
