@@ -3,14 +3,6 @@ __all__ = [
     "tf_feat_composition",
 ]
 
-## Featurize with matminer
-try:
-    from matminer.featurizers.conversions import StrToComposition
-    from matminer.featurizers.composition import ElementProperty
-
-except ModuleNotFoundError:
-    pass
-
 from grama import add_pipe, pipe
 from pandas import concat
 from toolz import curry
@@ -58,20 +50,19 @@ def tran_feat_composition(
         )
 
     """
-    ## Check invariants
-
-    ## Featurize
+    # Imported lazily: matminer is optional and slow to import
     try:
-        featurizer = ElementProperty.from_preset(preset_name=preset_name)
-
-    except NameError as e:
-        error_string = str(e)
-        raise NameError(
-            error_string +
-            "\n\nThis function requires the `matminer` package. " +
+        from matminer.featurizers.conversions import StrToComposition
+        from matminer.featurizers.composition import ElementProperty
+    except ModuleNotFoundError as e:
+        raise ModuleNotFoundError(
+            "This function requires the `matminer` package. "
             "Try running the following to install the package:\n"
             "    pip install matminer"
-        )
+        ) from e
+
+    ## Featurize
+    featurizer = ElementProperty.from_preset(preset_name=preset_name)
 
     df_res = StrToComposition().featurize_dataframe(
         df[[var_formula]], var_formula, ignore_errors=ignore_errors,

@@ -5,14 +5,6 @@ __all__ = [
     # "tf_poly",
 ]
 
-## Transforms via sklearn package
-try:
-    from sklearn.manifold import TSNE
-    # from sklearn.preprocessing import PolynomialFeatures
-
-except ModuleNotFoundError:
-    pass
-
 from grama import add_pipe
 from pandas import concat, DataFrame
 from toolz import curry
@@ -54,6 +46,16 @@ def tran_tsne(
     Examples:
 
     """
+    # Imported lazily: sklearn is optional and slow to import
+    try:
+        from sklearn.manifold import TSNE
+    except ModuleNotFoundError as e:
+        raise ModuleNotFoundError(
+            "This function requires the `sklearn` package. "
+            "Try running the following to install the package:\n"
+            "    pip install scikit-learn"
+        ) from e
+
     ## Check invariants
     if var is None:
         var = list(df.columns).copy()
@@ -67,24 +69,14 @@ def tran_tsne(
     var_leftover = list(set(df.columns).difference(set(var)))
 
     ## Reduce dimensionality
-    try:
-        df_res = DataFrame(
-            data=TSNE(
-                n_components=n_dim,
-                random_state=seed,
-                **kwargs
-            ).fit_transform(df[var].values),
-            columns=[out + "{}".format(i) for i in range(n_dim)],
-        )
-
-    except NameError as e:
-        error_string = str(e)
-        raise NameError(
-            error_string +
-            "\n\nThis function requires the `sklearn` package. " +
-            "Try running the following to install the package:\n"
-            "    pip install scikit-learn"
-        )
+    df_res = DataFrame(
+        data=TSNE(
+            n_components=n_dim,
+            random_state=seed,
+            **kwargs
+        ).fit_transform(df[var].values),
+        columns=[out + "{}".format(i) for i in range(n_dim)],
+    )
 
     ## Concatenate as necessary
     if keep:
