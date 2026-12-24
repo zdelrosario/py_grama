@@ -8,8 +8,9 @@ on:
     branches: [ master ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch:
   schedule:
-    - cron: "5 8 * * 1" # Monday test
+    - cron: "*/5 8 * * 1" # Monday test
 
 jobs:
   build:

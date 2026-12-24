@@ -4,7 +4,7 @@ setup(
     name="py_grama",
     author="Zachary del Rosario",
     author_email="zdelrosario@outlook.com",
-    version="0.3.7",
+    version="0.3.8",
     packages=[
         "grama",
         "grama.data",
@@ -43,14 +43,14 @@ setup(
         "matminer": ["pymatgen==2021.2.8.1", "matminer"],
         "sklearn": ["scikit-learn"],
         "statsmodels": ["statsmodels"],
-        "pyDOE": ["pyDOE"],
+        "pyDOE2": ["pyDOE2"],
         "umap": ["umap-learn"],
         "dev": [
             "pymatgen==2021.2.8.1",
             "matminer",
             "scikit-learn",
             "statsmodels",
-            "pyDOE",
+            "pyDOE2",
             "umap-learn",
         ],
     }
