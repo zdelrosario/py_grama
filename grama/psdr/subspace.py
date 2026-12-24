@@ -1,13 +1,6 @@
 # Subspace based dimension reduction techniques
 from __future__ import division, print_function
 
-import os
-# Necessary for running in headless enviornoments
-if 'DISPLAY' not in os.environ:
-	import matplotlib
-	matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
 
 import numpy as np
 import scipy.linalg
@@ -66,6 +59,9 @@ class SubspaceBasedDimensionReduction(object):
 		ax: matplotlib.pyplot.axis
 			Axis on which the plot is drawn
 		"""
+		# Imported lazily: pyplot is slow to import and only needed here
+		import matplotlib.pyplot as plt
+
 		if ax == 'auto':
 			if dim == 1:
 				fig, ax = plt.subplots(figsize = (6,6))

@@ -3,12 +3,6 @@ __all__ = [
     "ft_lolo",
 ]
 
-## Fitting via sklearn package
-try:
-    from lolopy.learners import RandomForestRegressor
-except ModuleNotFoundError:
-    pass
-
 from grama import add_pipe, Function, Model, pipe
 from numpy import stack
 from numpy.random import seed as set_seed
@@ -111,6 +105,16 @@ def fit_lolo(
         - Wrapper for lolopy.learners.RandomForestRegressor
 
     """
+    # Imported lazily: lolopy is optional
+    try:
+        from lolopy.learners import RandomForestRegressor
+    except ModuleNotFoundError as e:
+        raise ModuleNotFoundError(
+            "This function requires the `lolopy` package. "
+            "Try running the following to install the package:\n"
+            "    pip install lolopy"
+        ) from e
+
     if suppress_warnings:
         filterwarnings("ignore")
 
@@ -144,24 +148,14 @@ def fit_lolo(
     ## Construct gaussian process for each output
     functions = []
 
-    try:
-        for output in out:
-            rf = RandomForestRegressor(**kwargs)
-            set_seed(seed)
-            rf.fit(df[var].values, df[output].values)
-            name = "RF"
+    for output in out:
+        rf = RandomForestRegressor(**kwargs)
+        set_seed(seed)
+        rf.fit(df[var].values, df[output].values)
+        name = "RF"
 
-            fun = FunctionRFR(rf, var, [output], name, 0, return_std)
-            functions.append(fun)
-
-    except NameError as e:
-        error_string = str(e)
-        raise NameError(
-            error_string
-            + "\n\nThis function requires the `lolopy` package. "
-            + "Try running the following to install the package:\n"
-            "    pip install lolopy"
-        )
+        fun = FunctionRFR(rf, var, [output], name, 0, return_std)
+        functions.append(fun)
 
     ## Construct model
     return Model(functions=functions, domain=domain, density=density)

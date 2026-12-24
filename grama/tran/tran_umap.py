@@ -3,13 +3,6 @@ __all__ = [
     "tf_umap",
 ]
 
-## Transforms via umap-learn package
-try:
-    from umap import UMAP
-
-except ModuleNotFoundError:
-    pass
-
 from grama import add_pipe
 from pandas import concat, DataFrame
 from toolz import curry
@@ -59,6 +52,16 @@ def tran_umap(
         )
 
     """
+    # Imported lazily: umap-learn is optional and slow to import
+    try:
+        from umap import UMAP
+    except ModuleNotFoundError as e:
+        raise ModuleNotFoundError(
+            "This function requires the `umap` package. "
+            "Try running the following to install the package:\n"
+            "    pip install umap-learn"
+        ) from e
+
     ## Check invariants
     if var is None:
         var = list(df.columns).copy()
@@ -72,22 +75,12 @@ def tran_umap(
     var_leftover = list(set(df.columns).difference(set(var)))
 
     ## Reduce dimensionality
-    try:
-        df_res = DataFrame(
-            data=UMAP(n_components=n_dim, random_state=seed, **kwargs).fit_transform(
-                df[var].values
-            ),
-            columns=[out + "{}".format(i) for i in range(n_dim)],
-        )
-
-    except NameError as e:
-        error_string = str(e)
-        raise NameError(
-            error_string +
-            "\n\nThis function requires the `umap` package. " +
-            "Try running the following to install the package:\n"
-            "    pip install umap-learn"
-        )
+    df_res = DataFrame(
+        data=UMAP(n_components=n_dim, random_state=seed, **kwargs).fit_transform(
+            df[var].values
+        ),
+        columns=[out + "{}".format(i) for i in range(n_dim)],
+    )
 
     ## Concatenate as necessary
     if keep:

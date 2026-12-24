@@ -15,9 +15,31 @@ from .marginals import *
 from .string_helpers import *
 from .mutate_helpers import *
 
-## Load plotnine
+## Load plotnine lazily
 # --------------------------------------------------
-from plotnine import *
+# plotnine (and matplotlib) are slow to import, so grama re-exports
+# plotnine's names on first access (e.g. `gr.ggplot`) via PEP 562 rather
+# than with `from plotnine import *`
+def _plotnine_names():
+    import plotnine
+    return plotnine.__all__
+
+
+def __getattr__(name):
+    if name == "__all__":
+        # Support `from grama import *`, including plotnine's names
+        public = [n for n in globals() if not n.startswith("_")]
+        return sorted(set(public).union(_plotnine_names()))
+    if not name.startswith("_") and name in _plotnine_names():
+        import plotnine
+        value = getattr(plotnine, name)
+        globals()[name] = value  # Cache so later lookups skip __getattr__
+        return value
+    raise AttributeError("module 'grama' has no attribute {!r}".format(name))
+
+
+def __dir__():
+    return sorted(set(globals()).union(_plotnine_names()))
 
 ## Load grama tools
 # --------------------------------------------------
