@@ -71,3 +71,16 @@ html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 
 mathjax_path="https://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"
+
+# -- Options for LaTeX (PDF) output ------------------------------------------
+
+# Deeply nested lists in re-exported docstrings exceed LaTeX's default
+# nesting limit ("Too deeply nested"); raise it. Use xelatex so the
+# Unicode symbols in docstrings (e.g. ≈) render.
+latex_engine = "xelatex"
+latex_elements = {
+    "preamble": r"""
+\usepackage{enumitem}
+\setlistdepth{99}
+""",
+}
