@@ -9,6 +9,7 @@ from .base import dfdelegate, make_symbolic, flatten
 from .. import add_pipe
 
 
+@add_pipe
 @dfdelegate
 def tran_mutate(df, **kwargs):
     """Create new columns
@@ -46,10 +47,10 @@ def tran_mutate(df, **kwargs):
 
     return df.assign(**kwargs)
 
-tran_mutate = add_pipe(tran_mutate)
 tf_mutate = tran_mutate
 
 
+@add_pipe
 @dfdelegate
 def tran_mutate_if(df, predicate, fun):
     """
@@ -83,5 +84,4 @@ def tran_mutate_if(df, predicate, fun):
     # df2[cols] = df2[cols].apply(fun)
     # return df2
 
-tran_mutate_if = add_pipe(tran_mutate_if)
 tf_mutate_if = tran_mutate_if

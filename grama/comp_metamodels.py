@@ -9,6 +9,7 @@ from toolz import curry
 
 ## Fit a metamodel
 # --------------------------------------------------
+@add_pipe
 @curry
 def comp_metamodel(model, n=1, ev=None, ft=None, seed=None):
     r"""Create a metamodel
@@ -55,5 +56,4 @@ def comp_metamodel(model, n=1, ev=None, ft=None, seed=None):
     return model
 
 
-comp_metamodel = add_pipe(comp_metamodel)
 cp_metamodel = comp_metamodel

@@ -501,6 +501,7 @@ def custom_formatwarning(msg, *args, **kwargs):
 
 ## DataFrame outer product
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_outer(df, df_outer):
     r"""Outer merge
@@ -548,7 +549,6 @@ def tran_outer(df, df_outer):
     return concat(list_df, ignore_index=True)
 
 
-tran_outer = add_pipe(tran_outer)
 tf_outer = tran_outer
 
 

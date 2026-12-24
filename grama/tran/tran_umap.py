@@ -10,6 +10,7 @@ from toolz import curry
 
 ## Compute UMAP
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_umap(
     df, var=None, out="xi", keep=True, append=False, n_dim=2, seed=None, **kwargs
@@ -96,5 +97,4 @@ def tran_umap(
     return df_res
 
 
-tran_umap = add_pipe(tran_umap)
 tf_umap = tran_umap

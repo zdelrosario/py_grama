@@ -122,6 +122,7 @@ def _polyridge(
 
 ## Interfaces
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_polyridge(
     df, var=None, out=None, n_dim=None, n_degree=None, seed=None, **kwargs
@@ -193,9 +194,9 @@ def tran_polyridge(
     )
     return df_res
 
-tran_polyridge = add_pipe(tran_polyridge)
 tf_polyridge = tran_polyridge
 
+@add_pipe
 @curry
 def fit_polyridge(
     df, var=None, out=None, n_dim=None, n_degree=None, domain=None, density=None, seed=None, **kwargs
@@ -279,5 +280,4 @@ def fit_polyridge(
     )
     return md_res
 
-fit_polyridge = add_pipe(fit_polyridge)
 ft_polyridge = fit_polyridge

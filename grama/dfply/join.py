@@ -47,6 +47,7 @@ def get_join_parameters(join_kwargs):
     return left_on, right_on, suffixes
 
 
+@add_pipe
 @dfdelegate
 def tran_inner_join(df, other, **kwargs):
     """
@@ -81,10 +82,10 @@ def tran_inner_join(df, other, **kwargs):
     )
     return joined
 
-tran_inner_join = add_pipe(tran_inner_join)
 tf_inner_join = tran_inner_join
 
 
+@add_pipe
 @dfdelegate
 def tran_full_join(df, other, **kwargs):
     """
@@ -119,10 +120,10 @@ def tran_full_join(df, other, **kwargs):
     )
     return joined
 
-tran_full_join = add_pipe(tran_full_join)
 tf_full_join = tran_full_join
 
 
+@add_pipe
 @dfdelegate
 def tran_outer_join(df, other, **kwargs):
     """
@@ -157,10 +158,10 @@ def tran_outer_join(df, other, **kwargs):
     )
     return joined
 
-tran_outer_join = add_pipe(tran_outer_join)
 tf_outer_join = tran_outer_join
 
 
+@add_pipe
 @dfdelegate
 def tran_left_join(df, other, **kwargs):
     """
@@ -195,10 +196,10 @@ def tran_left_join(df, other, **kwargs):
     )
     return joined
 
-tran_left_join = add_pipe(tran_left_join)
 tf_left_join = tran_left_join
 
 
+@add_pipe
 @dfdelegate
 def tran_right_join(df, other, **kwargs):
     """
@@ -233,10 +234,10 @@ def tran_right_join(df, other, **kwargs):
     )
     return joined
 
-tran_right_join = add_pipe(tran_right_join)
 tf_right_join = tran_right_join
 
 
+@add_pipe
 @dfdelegate
 def tran_semi_join(df, other, **kwargs):
     """
@@ -285,10 +286,10 @@ def tran_semi_join(df, other, **kwargs):
     ).query('_merge=="both"')[df.columns.values.tolist()]
     return joined
 
-tran_semi_join = add_pipe(tran_semi_join)
 tf_semi_join = tran_semi_join
 
 
+@add_pipe
 @dfdelegate
 def tran_anti_join(df, other, **kwargs):
     """
@@ -337,7 +338,6 @@ def tran_anti_join(df, other, **kwargs):
     ).query('_merge=="left_only"')[df.columns.values.tolist()]
     return joined
 
-tran_anti_join = add_pipe(tran_anti_join)
 tf_anti_join = tran_anti_join
 
 
@@ -346,6 +346,7 @@ tf_anti_join = tran_anti_join
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_bind_rows(df, other, join="outer", ignore_index=False, reset=True):
     """
@@ -376,10 +377,10 @@ def tran_bind_rows(df, other, join="outer", ignore_index=False, reset=True):
         return df.reset_index(drop=True)
     return df
 
-tran_bind_rows = add_pipe(tran_bind_rows)
 tf_bind_rows = tran_bind_rows
 
 
+@add_pipe
 @dfdelegate
 def tran_bind_cols(df, other, join="outer", ignore_index=False):
     """
@@ -404,5 +405,4 @@ def tran_bind_cols(df, other, join="outer", ignore_index=False):
     )
     return df
 
-tran_bind_cols = add_pipe(tran_bind_cols)
 tf_bind_cols = tran_bind_cols

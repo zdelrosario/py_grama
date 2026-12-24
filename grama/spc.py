@@ -101,6 +101,7 @@ def B4(n):
 
 ## Control Chart constructors
 # --------------------------------------------------
+@add_pipe
 def plot_xbs(df, group, var, n_side=9, n_delta=6, color="full"):
     r"""Construct Xbar and S chart
 
@@ -343,5 +344,4 @@ def plot_xbs(df, group, var, n_side=9, n_delta=6, color="full"):
         )
 
 
-plot_xbs = add_pipe(plot_xbs)
 pt_xbs = plot_xbs

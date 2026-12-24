@@ -12,6 +12,7 @@ from toolz import curry
 
 ## Compute t-SNE
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_tsne(
     df, var=None, out="xi", keep=True, append=False, n_dim=2, seed=None, **kwargs
@@ -92,7 +93,6 @@ def tran_tsne(
     return df_res
 
 
-tran_tsne = add_pipe(tran_tsne)
 tf_tsne = tran_tsne
 
 # --------------------------------------------------

@@ -7,6 +7,7 @@ from .base import dfdelegate
 from .. import add_pipe
 from pandas import DataFrame
 
+@add_pipe
 @dfdelegate
 def tran_count(df, *args):
     r"""Count occurrences according to groups
@@ -49,5 +50,4 @@ def tran_count(df, *args):
 
     return df_res
 
-tran_count = add_pipe(tran_count)
 tf_count = tran_count

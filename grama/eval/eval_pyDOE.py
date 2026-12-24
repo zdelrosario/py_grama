@@ -24,6 +24,7 @@ from toolz import curry
 
 ## Latin Hypercube Sampling (LHS)
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_lhs(
     model, n=None, df_det=None, seed=None, append=True, skip=False, criterion=None
@@ -81,5 +82,4 @@ def eval_lhs(
     return eval_df(model, df=df_samp, append=append)
 
 
-eval_lhs = add_pipe(eval_lhs)
 ev_lhs = eval_lhs

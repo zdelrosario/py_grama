@@ -134,6 +134,7 @@ class FunctionRegressor(Function):
 
 ## Fit GP model with sklearn
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_gp(
     df,
@@ -244,11 +245,11 @@ def fit_gp(
     return Model(functions=functions, domain=domain, density=density)
 
 
-fit_gp = add_pipe(fit_gp)
 ft_gp = fit_gp
 
 ## Fit random forest model with sklearn
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_rf(
     df,
@@ -345,11 +346,11 @@ def fit_rf(
     return Model(functions=functions, domain=domain, density=density)
 
 
-fit_rf = add_pipe(fit_rf)
 ft_rf = fit_rf
 
 ## Fit linear model with sklearn
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_lm(
     df,
@@ -430,12 +431,12 @@ def fit_lm(
     return Model(functions=functions, domain=domain, density=density)
 
 
-fit_lm = add_pipe(fit_lm)
 ft_lm = fit_lm
 
 
 ## Fit kmeans clustering model
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_kmeans(df, var=None, colname="cluster_id", seed=None, **kwargs):
     r"""K-means cluster a dataset
@@ -513,5 +514,4 @@ def fit_kmeans(df, var=None, colname="cluster_id", seed=None, **kwargs):
     return md
 
 
-fit_kmeans = add_pipe(fit_kmeans)
 ft_kmeans = fit_kmeans

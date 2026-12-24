@@ -54,6 +54,7 @@ class FunctionRFR(Function):
 
 ## Fit random forest model with sklearn
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_lolo(
     df,
@@ -161,5 +162,4 @@ def fit_lolo(
     return Model(functions=functions, domain=domain, density=density)
 
 
-fit_lolo = add_pipe(fit_lolo)
 ft_lolo = fit_lolo

@@ -9,6 +9,7 @@ from toolz import curry
 
 ## Reweight using likelihood ratio
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_reweight(
         df_base,
@@ -163,5 +164,4 @@ def tran_reweight(
 
     return df_res
 
-tran_reweight = add_pipe(tran_reweight)
 tf_reweight = tran_reweight

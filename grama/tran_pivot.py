@@ -16,6 +16,7 @@ from pandas import DataFrame, IndexSlice, MultiIndex, RangeIndex, Series, \
 from pandas.api.types import is_int64_dtype
 
 
+@add_pipe
 def tran_pivot_longer (
     df,
     columns,
@@ -337,10 +338,10 @@ def tran_pivot_longer (
 
     ######################################
 
-tran_pivot_longer = add_pipe(tran_pivot_longer)
 tf_pivot_longer = tran_pivot_longer
 
 
+@add_pipe
 def tran_pivot_wider (
      df,
      #id_cols,
@@ -448,7 +449,6 @@ def tran_pivot_wider (
 
     return wider
 
-tran_pivot_wider = add_pipe(tran_pivot_wider)
 tf_pivot_wider = tran_pivot_wider
 
 

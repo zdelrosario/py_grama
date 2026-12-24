@@ -10,6 +10,7 @@ from toolz import curry
 
 ## Compute matminer featurization
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_feat_composition(
     df,
@@ -79,5 +80,4 @@ def tran_feat_composition(
     return df_res
 
 
-tran_feat_composition = add_pipe(tran_feat_composition)
 tf_feat_composition = tran_feat_composition

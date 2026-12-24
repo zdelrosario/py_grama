@@ -177,6 +177,7 @@ def marching_square(xVector, yVector, Data, threshold):
 
 ## Generate contours from a model
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_contour(
         model,
@@ -410,5 +411,4 @@ def eval_contour(
     return df_res
 
 
-eval_contour = add_pipe(eval_contour)
 ev_contour = eval_contour

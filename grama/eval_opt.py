@@ -18,6 +18,7 @@ from toolz import curry
 
 ## Nonlinear least squares
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_nls(
     model,
@@ -247,11 +248,11 @@ def eval_nls(
     return df_res[var_fit]
 
 
-eval_nls = add_pipe(eval_nls)
 ev_nls = eval_nls
 
 ## Minimize
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_min(
     model,
@@ -456,5 +457,4 @@ def eval_min(
     return df_res
 
 
-eval_min = add_pipe(eval_min)
 ev_min = eval_min

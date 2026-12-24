@@ -71,6 +71,7 @@ def _sci_format(v):
 ## Function-specific plot functions
 ##################################################
 ## eval_contour
+@add_pipe
 @curry
 def plot_contour(df, var=None, out="out", level="level", aux=False, color="full"):
     r"""Plot 2d contours
@@ -152,11 +153,11 @@ def plot_contour(df, var=None, out="out", level="level", aux=False, color="full"
         raise ValueError("Color mode {} not recognized.".format(color))
 
 
-plot_contour = add_pipe(plot_contour)
 pt_contour = plot_contour
 
 ## tran_iocorr
 # --------------------------------------------------
+@add_pipe
 @curry
 def plot_corrtile(df, var=None, out=None, corr=None, color="full"):
     r"""
@@ -206,7 +207,6 @@ def plot_corrtile(df, var=None, out=None, corr=None, color="full"):
     else:
         raise ValueError("Color mode {} not recognized.".format(color))
 
-plot_corrtile = add_pipe(plot_corrtile)
 pt_corrtile = plot_corrtile
 
 ## tran_sobol
@@ -268,6 +268,7 @@ pt_corrtile = plot_corrtile
 
 ## Sample
 # --------------------------------------------------
+@add_pipe
 @curry
 def plot_scattermat(df, var=None, color="full"):
     r"""Create a scatterplot matrix
@@ -395,10 +396,10 @@ def plot_scattermat(df, var=None, color="full"):
     return Stack(rows)
 
 
-plot_scattermat = add_pipe(plot_scattermat)
 pt_scattermat = plot_scattermat
 
 
+@add_pipe
 @curry
 def plot_hists(df, out=None, color="full", **kwargs):
     r"""Construct histograms
@@ -471,11 +472,11 @@ def plot_hists(df, out=None, color="full", **kwargs):
     )
 
 
-plot_hists = add_pipe(plot_hists)
 pt_hists = plot_hists
 
 ## Sinew plots
 # --------------------------------------------------
+@add_pipe
 @curry
 def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
     r"""Inspect a sinew design
@@ -614,10 +615,10 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
     return Stack(rows)
 
 
-plot_sinew_inputs = add_pipe(plot_sinew_inputs)
 pt_sinew_inputs = plot_sinew_inputs
 
 
+@add_pipe
 @curry
 def plot_sinew_outputs(
     df, var=None, out=None, sweep_ind="sweep_ind", sweep_var="sweep_var", color="full",
@@ -757,7 +758,6 @@ def plot_sinew_outputs(
         raise ValueError("Color mode {} not recognized.".format(color))
 
 
-plot_sinew_outputs = add_pipe(plot_sinew_outputs)
 pt_sinew_outputs = plot_sinew_outputs
 
 ## Autoplot dispatcher
@@ -773,6 +773,7 @@ plot_list = {
 }
 
 
+@add_pipe
 @curry
 def plot_auto(df, color="full"):
     r"""Automagic plotting
@@ -807,7 +808,6 @@ def plot_auto(df, color="full"):
     return plot_fcn(df, color=color, **plt_kwargs)
 
 
-plot_auto = add_pipe(plot_auto)
 pt_auto = plot_auto
 
 

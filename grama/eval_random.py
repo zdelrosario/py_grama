@@ -23,6 +23,7 @@ formatwarning = custom_formatwarning
 
 ## Marginal sweeps with random origins
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_sinews(
     model,
@@ -169,11 +170,11 @@ def eval_sinews(
     return df_res
 
 
-eval_sinews = add_pipe(eval_sinews)
 ev_sinews = eval_sinews
 
 ## Hybrid points for Sobol' indices
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_hybrid(
     model,
@@ -302,5 +303,4 @@ def eval_hybrid(
     return df_res
 
 
-eval_hybrid = add_pipe(eval_hybrid)
 ev_hybrid = eval_hybrid

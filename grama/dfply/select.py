@@ -79,7 +79,7 @@ def resolve_selection(df, *args, drop=False):
     return ordering, column_indices
 
 
-
+@add_pipe
 @group_delegation
 @symbolic_evaluation(eval_as_selector=True)
 def tran_select(df, *args):
@@ -139,10 +139,10 @@ def tran_select(df, *args):
         return df[ordering]
     return df
 
-tran_select = add_pipe(tran_select)
 tf_select = tran_select
 
 
+@add_pipe
 @group_delegation
 @symbolic_evaluation(eval_as_selector=True)
 def tran_drop(df, *args):
@@ -154,10 +154,10 @@ def tran_drop(df, *args):
     )[0]
     return df.iloc[:, selection]
 
-tran_drop = add_pipe(tran_drop)
 tf_drop = tran_drop
 
 
+@add_pipe
 @dfdelegate
 def tran_select_if(df, fun):
     """Selects columns where fun(ction) is true
@@ -174,10 +174,10 @@ def tran_select_if(df, fun):
     cols = list(filter(_filter_f, df.columns))
     return df[cols]
 
-tran_select_if = add_pipe(tran_select_if)
 tf_select_if = tran_select_if
 
 
+@add_pipe
 @dfdelegate
 def tran_drop_if(df, fun):
     """Drops columns where fun(ction) is true
@@ -194,7 +194,6 @@ def tran_drop_if(df, fun):
     cols = list(filter(_filter_f, df.columns))
     return df.drop(cols, axis=1)
 
-tran_drop_if = add_pipe(tran_drop_if)
 tf_drop_if = tran_drop_if
 
 @selection_filter

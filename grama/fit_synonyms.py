@@ -20,6 +20,7 @@ from pandas import concat, DataFrame
 from warnings import warn
 
 
+@add_pipe
 @curry
 def fit_nls(
     df_data,
@@ -242,5 +243,4 @@ def fit_nls(
     return md_res
 
 
-fit_nls = add_pipe(fit_nls)
 ft_nls = fit_nls

@@ -116,6 +116,7 @@ def getvars(f):
 
 # Freeze inputs
 # -------------------------
+@add_pipe
 @curry
 def comp_freeze(model, df=None, **var):
     r"""Freeze inputs to a model
@@ -190,12 +191,12 @@ def comp_freeze(model, df=None, **var):
     return model_new
 
 
-comp_freeze = add_pipe(comp_freeze)
 cp_freeze = comp_freeze
 
 
 # Add a lambda function
 # -------------------------
+@add_pipe
 @curry
 def comp_function(model, fun=None, var=None, out=None, name=None, runtime=0):
     r"""Add a function to a model
@@ -264,11 +265,11 @@ def comp_function(model, fun=None, var=None, out=None, name=None, runtime=0):
     return model_new
 
 
-comp_function = add_pipe(comp_function)
 cp_function = comp_function
 
 # Add vectorized function
 # -------------------------
+@add_pipe
 @curry
 def comp_vec_function(model, fun=None, var=None, out=None, name=None, runtime=0):
     r"""Add a vectorized function to a model
@@ -322,11 +323,11 @@ def comp_vec_function(model, fun=None, var=None, out=None, name=None, runtime=0)
     return model_new
 
 
-comp_vec_function = add_pipe(comp_vec_function)
 cp_vec_function = comp_vec_function
 
 # Add model as deterministic function
 # -------------------------
+@add_pipe
 @curry
 def comp_md_det(model, md=None):
     r"""Add a Model with deterministic evaluation
@@ -367,11 +368,11 @@ def comp_md_det(model, md=None):
     return model_new
 
 
-comp_md_det = add_pipe(comp_md_det)
 cp_md_det = comp_md_det
 
 # Add model as sampled function
 # -------------------------
+@add_pipe
 @curry
 def comp_md_sample(model, md=None, param=None, rand2out=False):
     r"""Add a Model with sampled evaluation
@@ -455,11 +456,11 @@ def comp_md_sample(model, md=None, param=None, rand2out=False):
     return model_new
 
 
-comp_md_sample = add_pipe(comp_md_sample)
 cp_md_sample = comp_md_sample
 
 # Add bounds
 # -------------------------
+@add_pipe
 @curry
 def comp_bounds(model, **kwargs):
     r"""Add variable bounds to a model
@@ -505,11 +506,11 @@ def comp_bounds(model, **kwargs):
     return new_model
 
 
-comp_bounds = add_pipe(comp_bounds)
 cp_bounds = comp_bounds
 
 # Add marginals
 # -------------------------
+@add_pipe
 @curry
 def comp_marginals(model, **kwargs):
     r"""Add marginals to a model
@@ -584,11 +585,11 @@ def comp_marginals(model, **kwargs):
     return new_model
 
 
-comp_marginals = add_pipe(comp_marginals)
 cp_marginals = comp_marginals
 
 # Add copula
 ##################################################
+@add_pipe
 @curry
 def comp_copula_independence(model):
     r"""Add an independence copula to model
@@ -626,10 +627,10 @@ def comp_copula_independence(model):
     return new_model
 
 
-comp_copula_independence = add_pipe(comp_copula_independence)
 cp_copula_independence = comp_copula_independence
 
 # -------------------------
+@add_pipe
 @curry
 def comp_copula_gaussian(model, df_corr=None, df_data=None):
     r"""Add a Gaussian copula to model
@@ -697,5 +698,4 @@ def comp_copula_gaussian(model, df_corr=None, df_data=None):
         raise ValueError("Must provide df_corr or df_data")
 
 
-comp_copula_gaussian = add_pipe(comp_copula_gaussian)
 cp_copula_gaussian = comp_copula_gaussian

@@ -135,9 +135,9 @@ def invariants_eval_df(df, arg_name="df", valid_str=None, acc_none=False):
     return
 
 
-
 ## Default evaluation function
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_df(model, df=None, append=True, verbose=True):
     r"""Evaluate model at given values
@@ -186,11 +186,11 @@ def eval_df(model, df=None, append=True, verbose=True):
     return df_res
 
 
-eval_df = add_pipe(eval_df)
 ev_df = eval_df
 
 ## Linear Uncertainty Propagation
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_linup(model, df_base=None, append=True, decomp=False, decimals=2, n=1e4, seed=None):
     r"""Linear uncertainty propagation
@@ -287,12 +287,12 @@ def eval_linup(model, df_base=None, append=True, decomp=False, decimals=2, n=1e4
 
     return df_res
 
-eval_linup = add_pipe(eval_linup)
 ev_linup = eval_linup
 
 
 ## Nominal evaluation
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_nominal(model, df_det=None, append=True, skip=False):
     r"""Evaluate model at nominal values
@@ -345,11 +345,11 @@ def eval_nominal(model, df_det=None, append=True, skip=False):
     return eval_df(model, df=df_samp, append=append)
 
 
-eval_nominal = add_pipe(eval_nominal)
 ev_nominal = eval_nominal
 
 ## Gradient finite-difference evaluation
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_grad_fd(model, h=1e-8, df_base=None, var=None, append=True, skip=False):
     r"""Finite-difference gradient approximation
@@ -459,11 +459,11 @@ def eval_grad_fd(model, h=1e-8, df_base=None, var=None, append=True, skip=False)
         return df_res
 
 
-eval_grad_fd = add_pipe(eval_grad_fd)
 ev_grad_fd = eval_grad_fd
 
 ## Conservative quantile evaluation
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_conservative(model, quantiles=None, df_det=None, append=True, skip=False):
     r"""Evaluates a given model at conservative input quantiles
@@ -539,11 +539,11 @@ def eval_conservative(model, quantiles=None, df_det=None, append=True, skip=Fals
     return eval_df(model, df=df_samp, append=append)
 
 
-eval_conservative = add_pipe(eval_conservative)
 ev_conservative = eval_conservative
 
 ## Random sampling
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_sample(model, n=None, df_det=None, seed=None, append=True, skip=False, comm=True, ind_comm=None):
     r"""Draw a random sample
@@ -703,5 +703,4 @@ def eval_sample(model, n=None, df_det=None, seed=None, append=True, skip=False, 
     return df_res
 
 
-eval_sample = add_pipe(eval_sample)
 ev_sample = eval_sample
