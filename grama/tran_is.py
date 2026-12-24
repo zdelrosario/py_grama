@@ -163,4 +163,5 @@ def tran_reweight(
 
     return df_res
 
-tf_reweight = add_pipe(tran_reweight)
+tran_reweight = add_pipe(tran_reweight)
+tf_reweight = tran_reweight

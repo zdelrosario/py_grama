@@ -247,7 +247,8 @@ def eval_nls(
     return df_res[var_fit]
 
 
-ev_nls = add_pipe(eval_nls)
+eval_nls = add_pipe(eval_nls)
+ev_nls = eval_nls
 
 ## Minimize
 # --------------------------------------------------
@@ -455,4 +456,5 @@ def eval_min(
     return df_res
 
 
-ev_min = add_pipe(eval_min)
+eval_min = add_pipe(eval_min)
+ev_min = eval_min

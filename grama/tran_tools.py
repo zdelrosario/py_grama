@@ -176,7 +176,8 @@ def tran_kfolds(
     return df_res
 
 
-tf_kfolds = add_pipe(tran_kfolds)
+tran_kfolds = add_pipe(tran_kfolds)
+tf_kfolds = tran_kfolds
 
 ## Bootstrap utility
 # --------------------------------------------------
@@ -281,7 +282,8 @@ def tran_bootstrap(
     return concat((df_base, df_ci), axis=1)
 
 
-tf_bootstrap = add_pipe(tran_bootstrap)
+tran_bootstrap = add_pipe(tran_bootstrap)
+tf_bootstrap = tran_bootstrap
 
 
 ## Assess subspace angles
@@ -316,7 +318,8 @@ def tran_angles(df, df2):
     return subspace_angles(A1, A2)
 
 
-tf_angles = add_pipe(tran_angles)
+tran_angles = add_pipe(tran_angles)
+tf_angles = tran_angles
 
 
 ## Compute Gaussian copula correlations from data
@@ -393,7 +396,8 @@ def tran_copula_corr(df, model=None, density=None):
     return DataFrame(dict(var1=var1_all, var2=var2_all, corr=corr_all))
 
 
-tf_copula_corr = add_pipe(tran_copula_corr)
+tran_copula_corr = add_pipe(tran_copula_corr)
+tf_copula_corr = tran_copula_corr
 
 ## Model as transform
 # --------------------------------------------------
@@ -446,4 +450,5 @@ def tran_md(df, md=None, append=True):
     return df_res
 
 
-tf_md = add_pipe(tran_md)
+tran_md = add_pipe(tran_md)
+tf_md = tran_md

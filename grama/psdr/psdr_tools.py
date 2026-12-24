@@ -193,7 +193,8 @@ def tran_polyridge(
     )
     return df_res
 
-tf_polyridge = add_pipe(tran_polyridge)
+tran_polyridge = add_pipe(tran_polyridge)
+tf_polyridge = tran_polyridge
 
 @curry
 def fit_polyridge(
@@ -278,4 +279,5 @@ def fit_polyridge(
     )
     return md_res
 
-ft_polyridge = add_pipe(fit_polyridge)
+fit_polyridge = add_pipe(fit_polyridge)
+ft_polyridge = fit_polyridge

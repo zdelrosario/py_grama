@@ -139,7 +139,8 @@ def tran_select(df, *args):
         return df[ordering]
     return df
 
-tf_select = add_pipe(tran_select)
+tran_select = add_pipe(tran_select)
+tf_select = tran_select
 
 
 @group_delegation
@@ -153,7 +154,8 @@ def tran_drop(df, *args):
     )[0]
     return df.iloc[:, selection]
 
-tf_drop = add_pipe(tran_drop)
+tran_drop = add_pipe(tran_drop)
+tf_drop = tran_drop
 
 
 @dfdelegate
@@ -172,7 +174,8 @@ def tran_select_if(df, fun):
     cols = list(filter(_filter_f, df.columns))
     return df[cols]
 
-tf_select_if = add_pipe(tran_select_if)
+tran_select_if = add_pipe(tran_select_if)
+tf_select_if = tran_select_if
 
 
 @dfdelegate
@@ -191,7 +194,8 @@ def tran_drop_if(df, fun):
     cols = list(filter(_filter_f, df.columns))
     return df.drop(cols, axis=1)
 
-tf_drop_if = add_pipe(tran_drop_if)
+tran_drop_if = add_pipe(tran_drop_if)
+tf_drop_if = tran_drop_if
 
 @selection_filter
 def starts_with(columns, prefix):

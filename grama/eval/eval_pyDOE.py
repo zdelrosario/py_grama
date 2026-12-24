@@ -81,4 +81,5 @@ def eval_lhs(
     return eval_df(model, df=df_samp, append=append)
 
 
-ev_lhs = add_pipe(eval_lhs)
+eval_lhs = add_pipe(eval_lhs)
+ev_lhs = eval_lhs

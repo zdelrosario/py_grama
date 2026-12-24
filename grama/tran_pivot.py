@@ -337,7 +337,8 @@ def tran_pivot_longer (
 
     ######################################
 
-tf_pivot_longer = add_pipe(tran_pivot_longer)
+tran_pivot_longer = add_pipe(tran_pivot_longer)
+tf_pivot_longer = tran_pivot_longer
 
 
 def tran_pivot_wider (
@@ -447,7 +448,8 @@ def tran_pivot_wider (
 
     return wider
 
-tf_pivot_wider = add_pipe(tran_pivot_wider)
+tran_pivot_wider = add_pipe(tran_pivot_wider)
+tf_pivot_wider = tran_pivot_wider
 
 
 def split_cleanup(

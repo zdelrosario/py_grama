@@ -96,4 +96,5 @@ def tran_umap(
     return df_res
 
 
-tf_umap = add_pipe(tran_umap)
+tran_umap = add_pipe(tran_umap)
+tf_umap = tran_umap

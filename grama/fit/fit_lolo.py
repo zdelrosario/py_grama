@@ -161,4 +161,5 @@ def fit_lolo(
     return Model(functions=functions, domain=domain, density=density)
 
 
-ft_lolo = add_pipe(fit_lolo)
+fit_lolo = add_pipe(fit_lolo)
+ft_lolo = fit_lolo

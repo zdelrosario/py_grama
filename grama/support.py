@@ -211,4 +211,5 @@ def tran_sp(
     return DataFrame(data=X, columns=var)
 
 
-tf_sp = add_pipe(tran_sp)
+tran_sp = add_pipe(tran_sp)
+tf_sp = tran_sp

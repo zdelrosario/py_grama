@@ -64,7 +64,8 @@ def tran_arrange(df, *args, **kwargs):
     sorter = sorter.sort_values(sorter.columns.tolist(), **kwargs)
     return df.iloc[sorter.index, :].reset_index(drop=True)
 
-tf_arrange = add_pipe(tran_arrange)
+tran_arrange = add_pipe(tran_arrange)
+tf_arrange = tran_arrange
 
 
 # ------------------------------------------------------------------------------
@@ -114,7 +115,8 @@ def tran_rename(df, **kwargs):
 
     return df.rename(columns={v: k for k, v in kwargs.items()})
 
-tf_rename = add_pipe(tran_rename)
+tran_rename = add_pipe(tran_rename)
+tf_rename = tran_rename
 
 
 # ------------------------------------------------------------------------------
@@ -164,7 +166,8 @@ def tran_gather(df, key, values, *args, **kwargs):
     id_vars = [col for col in columns if col not in args]
     return melt(df, id_vars, list(args), key, values)
 
-tf_gather = add_pipe(tran_gather)
+tran_gather = add_pipe(tran_gather)
+tf_gather = tran_gather
 
 
 # ------------------------------------------------------------------------------
@@ -283,7 +286,8 @@ def tran_spread(df, key, values, convert=False, fill=None):
 
     return out_df
 
-tf_spread = add_pipe(tran_spread)
+tran_spread = add_pipe(tran_spread)
+tf_spread = tran_spread
 
 
 # ------------------------------------------------------------------------------
@@ -401,7 +405,8 @@ def tran_separate(
 
     return df
 
-tf_separate = add_pipe(tran_separate)
+tran_separate = add_pipe(tran_separate)
+tf_separate = tran_separate
 
 
 # ------------------------------------------------------------------------------
@@ -465,7 +470,8 @@ def tran_unite(df, colname, *args, **kwargs):
 
     return df
 
-tf_unite = add_pipe(tran_unite)
+tran_unite = add_pipe(tran_unite)
+tf_unite = tran_unite
 
 
 # ------------------------------------------------------------------------------
@@ -505,4 +511,5 @@ def tran_explode(df, col, convert=False):
         return convert_type(df_res, [col])
     return df_res
 
-tf_explode = add_pipe(tran_explode)
+tran_explode = add_pipe(tran_explode)
+tf_explode = tran_explode

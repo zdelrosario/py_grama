@@ -37,7 +37,14 @@ class TestEvalInvariants(unittest.TestCase):
 
         ## Type test
         for wrong in self.type_tests:
-            self.assertRaises(TypeError, func, wrong, **{df_arg:self.df}, **kwargs)
+            # Called directly: either raises, or (since a non-Model first
+            # argument can be a pipe argument) returns a pipe that raises
+            # once the wrong value is piped in
+            with self.assertRaises(TypeError):
+                res = func(wrong, **{df_arg:self.df}, **kwargs)
+                wrong >> res
+            with self.assertRaises(TypeError):
+                wrong >> func(**{df_arg:self.df}, **kwargs)
 
         ## No model.functions
         self.assertRaises(ValueError, func, gr.Model(), **{df_arg:self.df}, **kwargs)

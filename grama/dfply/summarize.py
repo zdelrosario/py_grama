@@ -71,7 +71,8 @@ def tran_summarize(df, **kwargs):
     """
     return DataFrame({k: [v] for k, v in kwargs.items()})
 
-tf_summarize = add_pipe(tran_summarize)
+tran_summarize = add_pipe(tran_summarize)
+tf_summarize = tran_summarize
 
 
 @dfdelegate
@@ -95,4 +96,5 @@ def tran_summarize_each(df, functions, *args):
 
     return DataFrame([values], columns=columns)
 
-tf_summarize_each = add_pipe(tran_summarize_each)
+tran_summarize_each = add_pipe(tran_summarize_each)
+tf_summarize_each = tran_summarize_each

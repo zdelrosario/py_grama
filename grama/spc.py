@@ -343,4 +343,5 @@ def plot_xbs(df, group, var, n_side=9, n_delta=6, color="full"):
         )
 
 
-pt_xbs = add_pipe(plot_xbs)
+plot_xbs = add_pipe(plot_xbs)
+pt_xbs = plot_xbs

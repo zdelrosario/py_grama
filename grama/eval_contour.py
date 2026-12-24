@@ -410,4 +410,5 @@ def eval_contour(
     return df_res
 
 
-ev_contour = add_pipe(eval_contour)
+eval_contour = add_pipe(eval_contour)
+ev_contour = eval_contour

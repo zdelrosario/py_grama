@@ -163,7 +163,8 @@ def tran_sobol(df, typename="ind", digits=2, full=False):
     return df_res
 
 
-tf_sobol = add_pipe(tran_sobol)
+tran_sobol = add_pipe(tran_sobol)
+tf_sobol = tran_sobol
 
 ## Linear algebra tools
 ##################################################
@@ -215,7 +216,8 @@ def tran_pca(df, var=None, lamvar="lam", standardize=False):
     return df_tmp[[lamvar] + var]
 
 
-tf_pca = add_pipe(tran_pca)
+tran_pca = add_pipe(tran_pca)
+tf_pca = tran_pca
 
 ## Gradient principal directions (AS)
 @curry
@@ -271,7 +273,8 @@ def tran_asub(df, prefix="D", outvar="out", lamvar="lam"):
     return concat(list_df).reset_index(drop=True)
 
 
-tf_asub = add_pipe(tran_asub)
+tran_asub = add_pipe(tran_asub)
+tf_asub = tran_asub
 
 # --------------------------------------------------
 ## Inner product
@@ -374,7 +377,8 @@ def tran_inner(df, df_weights, prefix="dot", name=None, append=True):
     return df_res
 
 
-tf_inner = add_pipe(tran_inner)
+tran_inner = add_pipe(tran_inner)
+tf_inner = tran_inner
 
 # --------------------------------------------------
 ## Describe
@@ -394,7 +398,8 @@ def tran_describe(df):
     return df.describe()
 
 
-tf_describe = add_pipe(tran_describe)
+tran_describe = add_pipe(tran_describe)
+tf_describe = tran_describe
 
 ## Input/Output Correlations
 # --------------------------------------------------
@@ -455,4 +460,5 @@ def tran_iocorr(df, var=None, out=None, method="pearson", nan_drop=False):
     return df_res
 
 
-tf_iocorr = add_pipe(tran_iocorr)
+tran_iocorr = add_pipe(tran_iocorr)
+tf_iocorr = tran_iocorr

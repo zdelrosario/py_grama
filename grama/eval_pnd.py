@@ -173,7 +173,8 @@ def eval_pnd(model, df_train, df_test, signs, n=int(1e4), seed=None, append=True
         return df_test.reset_index(drop=True).merge(df_pnd, left_index=True, right_index=True)
     return df_pnd
 
-ev_pnd = add_pipe(eval_pnd)
+eval_pnd = add_pipe(eval_pnd)
+ev_pnd = eval_pnd
 
 
 # Relative Pareto frontier calculation

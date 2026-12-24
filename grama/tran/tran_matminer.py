@@ -79,4 +79,5 @@ def tran_feat_composition(
     return df_res
 
 
-tf_feat_composition = add_pipe(tran_feat_composition)
+tran_feat_composition = add_pipe(tran_feat_composition)
+tf_feat_composition = tran_feat_composition

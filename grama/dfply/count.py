@@ -49,4 +49,5 @@ def tran_count(df, *args):
 
     return df_res
 
-tf_count = add_pipe(tran_count)
+tran_count = add_pipe(tran_count)
+tf_count = tran_count

@@ -242,4 +242,5 @@ def fit_nls(
     return md_res
 
 
-ft_nls = add_pipe(fit_nls)
+fit_nls = add_pipe(fit_nls)
+ft_nls = fit_nls

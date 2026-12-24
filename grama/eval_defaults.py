@@ -186,7 +186,8 @@ def eval_df(model, df=None, append=True, verbose=True):
     return df_res
 
 
-ev_df = add_pipe(eval_df)
+eval_df = add_pipe(eval_df)
+ev_df = eval_df
 
 ## Linear Uncertainty Propagation
 # --------------------------------------------------
@@ -286,7 +287,8 @@ def eval_linup(model, df_base=None, append=True, decomp=False, decimals=2, n=1e4
 
     return df_res
 
-ev_linup = add_pipe(eval_linup)
+eval_linup = add_pipe(eval_linup)
+ev_linup = eval_linup
 
 
 ## Nominal evaluation
@@ -343,7 +345,8 @@ def eval_nominal(model, df_det=None, append=True, skip=False):
     return eval_df(model, df=df_samp, append=append)
 
 
-ev_nominal = add_pipe(eval_nominal)
+eval_nominal = add_pipe(eval_nominal)
+ev_nominal = eval_nominal
 
 ## Gradient finite-difference evaluation
 # --------------------------------------------------
@@ -456,7 +459,8 @@ def eval_grad_fd(model, h=1e-8, df_base=None, var=None, append=True, skip=False)
         return df_res
 
 
-ev_grad_fd = add_pipe(eval_grad_fd)
+eval_grad_fd = add_pipe(eval_grad_fd)
+ev_grad_fd = eval_grad_fd
 
 ## Conservative quantile evaluation
 # --------------------------------------------------
@@ -535,7 +539,8 @@ def eval_conservative(model, quantiles=None, df_det=None, append=True, skip=Fals
     return eval_df(model, df=df_samp, append=append)
 
 
-ev_conservative = add_pipe(eval_conservative)
+eval_conservative = add_pipe(eval_conservative)
+ev_conservative = eval_conservative
 
 ## Random sampling
 # --------------------------------------------------
@@ -698,4 +703,5 @@ def eval_sample(model, n=None, df_det=None, seed=None, append=True, skip=False, 
     return df_res
 
 
-ev_sample = add_pipe(eval_sample)
+eval_sample = add_pipe(eval_sample)
+ev_sample = eval_sample

@@ -92,7 +92,8 @@ def tran_tsne(
     return df_res
 
 
-tf_tsne = add_pipe(tran_tsne)
+tran_tsne = add_pipe(tran_tsne)
+tf_tsne = tran_tsne
 
 # --------------------------------------------------
 # @curry

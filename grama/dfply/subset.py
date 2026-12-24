@@ -37,7 +37,8 @@ def tran_head(df, n=5):
     """
     return df.head(n)
 
-tf_head = add_pipe(tran_head)
+tran_head = add_pipe(tran_head)
+tf_head = tran_head
 
 
 @dfdelegate
@@ -46,7 +47,8 @@ def tran_tail(df, n=5):
     """
     return df.tail(n)
 
-tf_tail = add_pipe(tran_tail)
+tran_tail = add_pipe(tran_tail)
+tf_tail = tran_tail
 
 
 # ------------------------------------------------------------------------------
@@ -88,7 +90,8 @@ def tran_sample(df, *args, **kwargs):
     """
     return df.sample(*args, **kwargs).reset_index(drop=True)
 
-tf_sample = add_pipe(tran_sample)
+tran_sample = add_pipe(tran_sample)
+tf_sample = tran_sample
 
 
 @group_delegation
@@ -136,7 +139,8 @@ def tran_distinct(df, *args, **kwargs):
         return df.drop_duplicates(**kwargs).reset_index(drop=True)
     return df.drop_duplicates(list(args), **kwargs).reset_index(drop=True)
 
-tf_distinct = add_pipe(tran_distinct)
+tran_distinct = add_pipe(tran_distinct)
+tf_distinct = tran_distinct
 
 
 @dfdelegate
@@ -152,7 +156,8 @@ def tran_row_slice(df, indices):
         return df.loc[indices, :].reset_index(drop=True)
     return df.iloc[indices, :].reset_index(drop=True)
 
-tf_row_slice = add_pipe(tran_row_slice)
+tran_row_slice = add_pipe(tran_row_slice)
+tf_row_slice = tran_row_slice
 
 
 # ------------------------------------------------------------------------------
@@ -209,7 +214,8 @@ def mask(df, *args):
 
 tran_filter = mask  # alias for mask()
 
-tf_filter = add_pipe(tran_filter)
+tran_filter = add_pipe(tran_filter)
+tf_filter = tran_filter
 
 
 @dfdelegate
@@ -225,7 +231,8 @@ def tran_top_n(df, n=None, ascending=True, col=None):
     index = index[index["ranks"] >= index["ranks"].nlargest(n).min()]
     return df.reindex(index.index)
 
-tf_top_n = add_pipe(tran_top_n)
+tran_top_n = add_pipe(tran_top_n)
+tf_top_n = tran_top_n
 
 
 @dfdelegate
@@ -237,11 +244,13 @@ def tran_pull(df, col=-1):
 
     return df[col]
 
-tf_pull = add_pipe(tran_pull)
+tran_pull = add_pipe(tran_pull)
+tf_pull = tran_pull
 
 
 @dfdelegate
 def tran_dropna(df, how="any", subset=None):
    return df.dropna(how=how, subset=subset).reset_index(drop=True)
 
-tf_dropna = add_pipe(tran_dropna)
+tran_dropna = add_pipe(tran_dropna)
+tf_dropna = tran_dropna

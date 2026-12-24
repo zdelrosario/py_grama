@@ -244,7 +244,8 @@ def fit_gp(
     return Model(functions=functions, domain=domain, density=density)
 
 
-ft_gp = add_pipe(fit_gp)
+fit_gp = add_pipe(fit_gp)
+ft_gp = fit_gp
 
 ## Fit random forest model with sklearn
 # --------------------------------------------------
@@ -344,7 +345,8 @@ def fit_rf(
     return Model(functions=functions, domain=domain, density=density)
 
 
-ft_rf = add_pipe(fit_rf)
+fit_rf = add_pipe(fit_rf)
+ft_rf = fit_rf
 
 ## Fit linear model with sklearn
 # --------------------------------------------------
@@ -428,7 +430,8 @@ def fit_lm(
     return Model(functions=functions, domain=domain, density=density)
 
 
-ft_lm = add_pipe(fit_lm)
+fit_lm = add_pipe(fit_lm)
+ft_lm = fit_lm
 
 
 ## Fit kmeans clustering model
@@ -510,4 +513,5 @@ def fit_kmeans(df, var=None, colname="cluster_id", seed=None, **kwargs):
     return md
 
 
-ft_kmeans = add_pipe(fit_kmeans)
+fit_kmeans = add_pipe(fit_kmeans)
+ft_kmeans = fit_kmeans
