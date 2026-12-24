@@ -1,5 +1,6 @@
 __all__ = [
     "add_pipe",
+    "verb",
     "copy_meta",
     "custom_formatwarning",
     "lookup",
@@ -273,20 +274,44 @@ def copy_meta(df_source, df_target):
 
 
 ## Pipe decorator
+def _is_kind(obj, kind):
+    """Check whether obj is grama data of the given kind"""
+    if kind == "Model":
+        from .core import Model  # Deferred; core imports tools
+        return isinstance(obj, Model)
+    if kind == "DataFrame":
+        return isinstance(obj, DataFrame)
+    return True  # No kind given: accept anything
+
+
 class pipe(object):
+    r"""A deferred function call, applied to data with >>
+
+    Usually created by calling a verb without data, e.g. ``gr.eval_df(df=df)``.
+    """
     __name__ = "pipe"
 
-    def __init__(self, function):
+    def __init__(self, function, name=None, kind=None):
         self.function = function
-        # self.__doc__ = function.__doc__
         self.chained_pipes = []
+        self._label = name
+        self._kind = kind
 
     def __rshift__(self, other):
         assert isinstance(other, pipe)
-        self.chained_pipes.append(other)
-        return self
+        # Build a new pipe rather than mutating self; verbs are module-level
+        # singletons, so mutating them would leak into later calls
+        chained = pipe(self.function, name=self._label, kind=self._kind)
+        chained.chained_pipes = self.chained_pipes + [other]
+        return chained
 
     def __rrshift__(self, other):
+        if not _is_kind(other, self._kind):
+            raise TypeError(
+                "{} expects a {} piped in, got {}".format(
+                    self._label or "pipe", self._kind, type(other).__name__
+                )
+            )
         other_copy = other.copy()
 
         with warnings.catch_warnings():
@@ -301,29 +326,171 @@ class pipe(object):
         return result
 
     def __repr__(self):
-        return (
-            self.__name__
-            + ": "
-            + self.function.__name__
-            + "\n Did you mean to use a full-prefix verb?"
+        name = self._label or getattr(self.function, "__name__", "pipe")
+        return "<grama pipe {}: awaiting {} via >>>".format(
+            name, self._kind or "data"
         )
 
     def __call__(self, *args, **kwargs):
-        return pipe(lambda x: self.function(x, *args, **kwargs))
-
-
-## Pipe applicator
-def add_pipe(fun):
-    class NewPipe(pipe):
-        __name__ = fun.__name__
-        __doc__ = (
-            fun.__doc__
-            #"Pipe-enabled version of {}\n".format(fun)
-            #+ "Inherited Signature: {}\n".format(signature(fun))
-            #+ fun.__doc__
+        return pipe(
+            lambda x: self.function(x, *args, **kwargs),
+            name=self._label,
+            kind=self._kind,
         )
 
-    return NewPipe(fun)
+
+## Dual-mode verbs
+def _unwrap_verb(fun):
+    """Find the undecorated function beneath grama/dfply/toolz wrappers"""
+    seen = set()
+    while id(fun) not in seen:
+        seen.add(id(fun))
+        if hasattr(fun, "__wrapped__"):
+            fun = fun.__wrapped__
+        elif hasattr(fun, "function"):  # pipe, IntentionEvaluator, group_delegation
+            fun = fun.function
+        elif hasattr(fun, "func"):  # toolz.curry
+            fun = fun.func
+        else:
+            break
+    return fun
+
+
+_MODEL_NAMES = ("model", "md")
+_POSITIONAL = ("POSITIONAL_ONLY", "POSITIONAL_OR_KEYWORD")
+
+
+def _data_params(fun):
+    """Infer a verb's data type and its leading data parameter names
+
+    A verb takes data (a DataFrame or a Model) as its first argument. Some
+    verbs take a second argument of that same type (e.g. joins, or
+    tran_outer(df, df_outer)); those parameters are recognized by name: for
+    Models, "model" or "md"; for DataFrames, "other" or a name starting with
+    "df".
+
+    Returns:
+        (str, list): Data type ("Model" or "DataFrame"), data parameter names
+    """
+    try:
+        params = [
+            p for p in signature(_unwrap_verb(fun)).parameters.values()
+            if p.kind.name in _POSITIONAL
+        ]
+    except (TypeError, ValueError):
+        params = []
+    if not params:
+        return "DataFrame", []
+
+    first = params[0].name
+    kind = "Model" if first in _MODEL_NAMES else "DataFrame"
+    if kind == "Model":
+        is_data = lambda name: name in _MODEL_NAMES
+    else:
+        is_data = lambda name: (name == "other") or name.startswith("df")
+
+    names = [first]
+    for p in params[1:]:
+        if not is_data(p.name):
+            break
+        names.append(p.name)
+    return kind, names
+
+
+class verb(pipe):
+    r"""A grama verb that works both called directly and in a pipe
+
+    The same object supports both calling conventions::
+
+        gr.eval_df(md, df=df)      # direct: data as first argument
+        md >> gr.eval_df(df=df)    # pipe: data supplied by >>
+
+    A call is direct when its first argument is the verb's data type (a
+    DataFrame, or a Model for eval_ and comp_ verbs) and every leading data
+    parameter is supplied, or when the arguments could not form a pipe call
+    (so a wrong-typed first argument raises as usual). Otherwise the call
+    returns a pipe awaiting data.
+    """
+
+    def __init__(self, function, kind, data_names):
+        super().__init__(function, name=self.__name__, kind=kind)
+        self._data_names = data_names
+        try:
+            self._signature = signature(_unwrap_verb(function))
+        except (TypeError, ValueError):
+            self._signature = None
+
+    def _fits_pipe(self, args, kwargs):
+        """Whether args could be a pipe call, with data supplied later"""
+        if self._signature is None:
+            return True
+        try:
+            self._signature.bind(None, *args, **kwargs)
+        except TypeError:
+            return False
+        return True
+
+    def _is_data(self, obj):
+        return _is_kind(obj, self._kind)
+
+    def _is_direct(self, args, kwargs):
+        names = self._data_names
+        if not names:
+            return bool(args) and self._is_data(args[0])
+        if args:
+            first = args[0]
+        elif names[0] in kwargs:
+            first = kwargs[names[0]]
+        else:
+            return False
+        if not self._is_data(first):
+            return False
+        # Every data parameter must be supplied, by position or by name
+        return all(
+            (i < len(args)) or (name in kwargs) for i, name in enumerate(names)
+        )
+
+    def __call__(self, *args, **kwargs):
+        # Direct when given data; also when the arguments cannot form a pipe
+        # call, so that the function raises its own error for bad input
+        if self._is_direct(args, kwargs) or not self._fits_pipe(args, kwargs):
+            return self.function(*args, **kwargs)
+        return super().__call__(*args, **kwargs)
+
+    def __repr__(self):
+        return "<grama verb {}>".format(self.__name__)
+
+
+def add_pipe(fun, data=None):
+    r"""Make a function usable both directly and with the pipe operator >>
+
+    Args:
+        fun (function): Function whose first argument is the data
+            (DataFrame or Model)
+        data (list of str or None): Names of the leading data parameters;
+            inferred from the signature of fun when None
+
+    Returns:
+        verb: A callable that runs immediately when given data, and otherwise
+            returns a pipe; e.g. both ``f(df, x=1)`` and ``df >> f(x=1)``
+    """
+    if isinstance(fun, verb):
+        return fun
+
+    kind, names = _data_params(fun)
+    if data is not None:
+        names = list(data)
+
+    class Verb(verb):
+        __name__ = getattr(fun, "__name__", "verb")
+        __qualname__ = __name__
+        __doc__ = fun.__doc__
+
+    out = Verb(fun, kind, names)
+    # Let inspect.signature() and help tools see the wrapped signature
+    out.__wrapped__ = _unwrap_verb(fun)
+    out.__module__ = getattr(fun, "__module__", __name__)
+    return out
 
 
 ## Monkey-patched warning fcn
@@ -334,6 +501,7 @@ def custom_formatwarning(msg, *args, **kwargs):
 
 ## DataFrame outer product
 # --------------------------------------------------
+@add_pipe
 @curry
 def tran_outer(df, df_outer):
     r"""Outer merge
@@ -381,7 +549,7 @@ def tran_outer(df, df_outer):
     return concat(list_df, ignore_index=True)
 
 
-tf_outer = add_pipe(tran_outer)
+tf_outer = tran_outer
 
 
 def lookup(df, row_labels, col_labels):

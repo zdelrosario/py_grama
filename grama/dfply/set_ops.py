@@ -41,6 +41,7 @@ def validate_set_ops(df, other):
 # `union`
 # ------------------------------------------------------------------------------
 
+@add_pipe
 @dfdelegate
 def tran_union(df, other, index=False, keep="first"):
     """
@@ -73,7 +74,7 @@ def tran_union(df, other, index=False, keep="first"):
     else:
         return stacked.drop_duplicates(keep=keep)
 
-tf_union = add_pipe(tran_union)
+tf_union = tran_union
 
 
 # ------------------------------------------------------------------------------
@@ -81,6 +82,7 @@ tf_union = add_pipe(tran_union)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_intersect(df, other, index=False, keep="first"):
     """
@@ -125,7 +127,7 @@ def tran_intersect(df, other, index=False, keep="first"):
     return_df = return_df.drop_duplicates(keep=keep)
     return return_df
 
-tf_intersect = add_pipe(tran_intersect)
+tf_intersect = tran_intersect
 
 
 # ------------------------------------------------------------------------------
@@ -133,6 +135,7 @@ tf_intersect = add_pipe(tran_intersect)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_set_diff(df, other, index=False, keep="first"):
     """
@@ -181,4 +184,4 @@ def tran_set_diff(df, other, index=False, keep="first"):
     return_df = return_df.drop_duplicates(keep=keep)[df.columns]
     return return_df
 
-tf_set_diff = add_pipe(tran_set_diff)
+tf_set_diff = tran_set_diff

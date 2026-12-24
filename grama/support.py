@@ -122,6 +122,7 @@ def _perturbed_choice(Y, n):
 
 ## Public interfaces
 ##################################################
+@add_pipe
 @curry
 def tran_sp(
     df,
@@ -211,4 +212,4 @@ def tran_sp(
     return DataFrame(data=X, columns=var)
 
 
-tf_sp = add_pipe(tran_sp)
+tf_sp = tran_sp

@@ -29,6 +29,7 @@ from pandas import Series, concat, melt, to_numeric, to_datetime
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_arrange(df, *args, **kwargs):
     """Calls `pandas.DataFrame.sort_values` to sort a DataFrame according to
@@ -64,7 +65,7 @@ def tran_arrange(df, *args, **kwargs):
     sorter = sorter.sort_values(sorter.columns.tolist(), **kwargs)
     return df.iloc[sorter.index, :].reset_index(drop=True)
 
-tf_arrange = add_pipe(tran_arrange)
+tf_arrange = tran_arrange
 
 
 # ------------------------------------------------------------------------------
@@ -72,6 +73,7 @@ tf_arrange = add_pipe(tran_arrange)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=True)
 def tran_rename(df, **kwargs):
@@ -114,7 +116,7 @@ def tran_rename(df, **kwargs):
 
     return df.rename(columns={v: k for k, v in kwargs.items()})
 
-tf_rename = add_pipe(tran_rename)
+tf_rename = tran_rename
 
 
 # ------------------------------------------------------------------------------
@@ -122,6 +124,7 @@ tf_rename = add_pipe(tran_rename)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_gather(df, key, values, *args, **kwargs):
@@ -164,7 +167,7 @@ def tran_gather(df, key, values, *args, **kwargs):
     id_vars = [col for col in columns if col not in args]
     return melt(df, id_vars, list(args), key, values)
 
-tf_gather = add_pipe(tran_gather)
+tf_gather = tran_gather
 
 
 # ------------------------------------------------------------------------------
@@ -213,6 +216,7 @@ def convert_type(df, columns):
     return out_df
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_spread(df, key, values, convert=False, fill=None):
@@ -283,7 +287,7 @@ def tran_spread(df, key, values, convert=False, fill=None):
 
     return out_df
 
-tf_spread = add_pipe(tran_spread)
+tf_spread = tran_spread
 
 
 # ------------------------------------------------------------------------------
@@ -291,6 +295,7 @@ tf_spread = add_pipe(tran_spread)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_separate(
@@ -401,7 +406,7 @@ def tran_separate(
 
     return df
 
-tf_separate = add_pipe(tran_separate)
+tf_separate = tran_separate
 
 
 # ------------------------------------------------------------------------------
@@ -409,6 +414,7 @@ tf_separate = add_pipe(tran_separate)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_unite(df, colname, *args, **kwargs):
@@ -465,7 +471,7 @@ def tran_unite(df, colname, *args, **kwargs):
 
     return df
 
-tf_unite = add_pipe(tran_unite)
+tf_unite = tran_unite
 
 
 # ------------------------------------------------------------------------------
@@ -473,6 +479,7 @@ tf_unite = add_pipe(tran_unite)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_explode(df, col, convert=False):
@@ -505,4 +512,4 @@ def tran_explode(df, col, convert=False):
         return convert_type(df_res, [col])
     return df_res
 
-tf_explode = add_pipe(tran_explode)
+tf_explode = tran_explode

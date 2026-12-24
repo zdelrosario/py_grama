@@ -19,6 +19,7 @@ def powerset(iterable):
 
 
 ## Cohort Shapley
+@add_pipe
 @curry
 def tran_shapley_cohort(df, var=None, out=None, bins=20, inds=None):
     """Compute cohort shapley values
@@ -169,4 +170,4 @@ def tran_shapley_cohort(df, var=None, out=None, bins=20, inds=None):
     return df_res
 
 
-tf_shapley_cohort = add_pipe(tran_shapley_cohort)
+tf_shapley_cohort = tran_shapley_cohort

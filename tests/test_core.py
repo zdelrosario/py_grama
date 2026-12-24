@@ -234,9 +234,11 @@ class TestEvalDf(unittest.TestCase):
         for wrong_type in tests:
             self.assertRaises(TypeError, gr.eval_df, self.model, wrong_type)
 
-        # wrong md arg
+        # wrong md arg; a non-Model first argument means pipe mode, so the
+        # error is raised when the pipe is applied
         for wrong_type in tests:
-            self.assertRaises(TypeError, gr.eval_df, wrong_type, self.df)
+            with self.assertRaises(TypeError):
+                wrong_type >> gr.eval_df(self.df)
 
 
 # --------------------------------------------------

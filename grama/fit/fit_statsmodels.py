@@ -18,6 +18,7 @@ from toolz import curry
 
 ## Fit model via OLS
 # --------------------------------------------------
+@add_pipe
 @curry
 def fit_ols(df, formulae=[""], domain=None, density=None):
     """Fit a function via Ordinary Least Squares
@@ -78,4 +79,4 @@ def fit_ols(df, formulae=[""], domain=None, density=None):
     )
 
 
-ft_ols = add_pipe(fit_ols)
+ft_ols = fit_ols

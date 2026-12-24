@@ -32,6 +32,7 @@ def make_T(model, df_corr):
 
 ## FORM
 # --------------------------------------------------
+@add_pipe
 @curry
 def eval_form_pma(
     model,
@@ -276,9 +277,10 @@ def eval_form_pma(
     return df_return
 
 
-ev_form_pma = add_pipe(eval_form_pma)
+ev_form_pma = eval_form_pma
 
 
+@add_pipe
 @curry
 def eval_form_ria(
     model,
@@ -477,4 +479,4 @@ def eval_form_ria(
     return df_return
 
 
-ev_form_ria = add_pipe(eval_form_ria)
+ev_form_ria = eval_form_ria

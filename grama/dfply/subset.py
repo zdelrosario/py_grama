@@ -31,22 +31,24 @@ from pandas import Series
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_head(df, n=5):
     r"""Return the first n rows of a DataFrame
     """
     return df.head(n)
 
-tf_head = add_pipe(tran_head)
+tf_head = tran_head
 
 
+@add_pipe
 @dfdelegate
 def tran_tail(df, n=5):
     r"""Return the last n rows of a DataFrame
     """
     return df.tail(n)
 
-tf_tail = add_pipe(tran_tail)
+tf_tail = tran_tail
 
 
 # ------------------------------------------------------------------------------
@@ -54,6 +56,7 @@ tf_tail = add_pipe(tran_tail)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
 def tran_sample(df, *args, **kwargs):
     r"""Return a random subset of a DataFrame
@@ -88,9 +91,10 @@ def tran_sample(df, *args, **kwargs):
     """
     return df.sample(*args, **kwargs).reset_index(drop=True)
 
-tf_sample = add_pipe(tran_sample)
+tf_sample = tran_sample
 
 
+@add_pipe
 @group_delegation
 @symbolic_evaluation(eval_as_label=["*"])
 def tran_distinct(df, *args, **kwargs):
@@ -136,9 +140,10 @@ def tran_distinct(df, *args, **kwargs):
         return df.drop_duplicates(**kwargs).reset_index(drop=True)
     return df.drop_duplicates(list(args), **kwargs).reset_index(drop=True)
 
-tf_distinct = add_pipe(tran_distinct)
+tf_distinct = tran_distinct
 
 
+@add_pipe
 @dfdelegate
 def tran_row_slice(df, indices):
     if isinstance(indices, (tuple, list)):
@@ -152,7 +157,7 @@ def tran_row_slice(df, indices):
         return df.loc[indices, :].reset_index(drop=True)
     return df.iloc[indices, :].reset_index(drop=True)
 
-tf_row_slice = add_pipe(tran_row_slice)
+tf_row_slice = tran_row_slice
 
 
 # ------------------------------------------------------------------------------
@@ -160,8 +165,9 @@ tf_row_slice = add_pipe(tran_row_slice)
 # ------------------------------------------------------------------------------
 
 
+@add_pipe
 @dfdelegate
-def mask(df, *args):
+def tran_filter(df, *args):
     r"""Select rows based on provided conditions
 
     Select for rows based on logical conditions. This can include equality between columns `DF.x == DF.y`, comparisons with a threshold `0 <= DF.z`, or other expressions that return a boolean value.
@@ -207,11 +213,11 @@ def mask(df, *args):
         mask = mask & arg.reset_index(drop=True)
     return df[mask.values].reset_index(drop=True)
 
-tran_filter = mask  # alias for mask()
+mask = tran_filter  # alias for tran_filter()
+tf_filter = tran_filter
 
-tf_filter = add_pipe(tran_filter)
 
-
+@add_pipe
 @dfdelegate
 def tran_top_n(df, n=None, ascending=True, col=None):
     if not n:
@@ -225,9 +231,10 @@ def tran_top_n(df, n=None, ascending=True, col=None):
     index = index[index["ranks"] >= index["ranks"].nlargest(n).min()]
     return df.reindex(index.index)
 
-tf_top_n = add_pipe(tran_top_n)
+tf_top_n = tran_top_n
 
 
+@add_pipe
 @dfdelegate
 def tran_pull(df, col=-1):
     if not isinstance(col, Series):
@@ -237,11 +244,12 @@ def tran_pull(df, col=-1):
 
     return df[col]
 
-tf_pull = add_pipe(tran_pull)
+tf_pull = tran_pull
 
 
+@add_pipe
 @dfdelegate
 def tran_dropna(df, how="any", subset=None):
    return df.dropna(how=how, subset=subset).reset_index(drop=True)
 
-tf_dropna = add_pipe(tran_dropna)
+tf_dropna = tran_dropna
