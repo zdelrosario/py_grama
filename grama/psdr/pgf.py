@@ -1,7 +1,5 @@
 #provides a class for dumping tab separated files for PGF
 from __future__ import print_function
-import matplotlib as mpl
-from matplotlib.path import Path
 from copy import deepcopy
 
 class PGF:
@@ -57,6 +55,9 @@ def save_contour(fname, cs, fmt = 'matlab', simplify = 1e-3, **kwargs):
 	Additional arguments are passed to iter_segements
 	Important, simplify = True will remove invisible points
 	"""
+	# Imported lazily: matplotlib is slow to import and only needed here
+	from matplotlib.path import Path
+
 
 	def write_path_matlab(fout, x_vec, y_vec, z):
 		# Now dump this data back out

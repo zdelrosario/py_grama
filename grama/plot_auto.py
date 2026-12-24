@@ -38,29 +38,7 @@ from grama import (
 )
 from .string_helpers import str_replace
 
-from plotnine import aes, annotate, ggplot, facet_grid, facet_wrap, labs, guides
-from plotnine import theme, theme_void, theme_minimal
-from plotnine import element_blank, element_line, element_text, element_rect
-from plotnine import geoms
-from plotnine import (
-    scale_x_continuous,
-    scale_y_continuous,
-    scale_fill_gradient,
-    scale_fill_gradient2,
-    scale_fill_gradientn,
-)
-from plotnine import (
-    geom_blank,
-    geom_point,
-    geom_density,
-    geom_histogram,
-    geom_line,
-    geom_tile,
-    geom_text,
-    geom_segment,
-)
 
-from matplotlib import gridspec
 from pandas import melt
 
 from toolz import curry
@@ -126,6 +104,8 @@ def plot_contour(df, var=None, out="out", level="level", aux=False, color="full"
         )
 
     """
+    from plotnine import aes, geom_segment, ggplot
+
     # Check invariants
     if var is None:
         raise ValueError("Must provide input columns list as keyword var")
@@ -180,6 +160,17 @@ pt_contour = add_pipe(plot_contour)
 def plot_corrtile(df, var=None, out=None, corr=None, color="full"):
     r"""
     """
+    from plotnine import (
+        aes,
+        element_text,
+        geom_text,
+        geom_tile,
+        ggplot,
+        scale_fill_gradient2,
+        scale_fill_gradientn,
+        theme,
+    )
+
     if color == "full":
         return (
             df
@@ -222,6 +213,16 @@ pt_corrtile = add_pipe(plot_corrtile)
 def plot_sobol_outputs(df, idx=None, color="full"):
     r"""
     """
+    from plotnine import (
+        aes,
+        element_text,
+        geom_tile,
+        ggplot,
+        labs,
+        scale_fill_gradient,
+        theme,
+    )
+
     df_data = (
         df
         >> tf_pivot_longer(
@@ -300,6 +301,22 @@ def plot_scattermat(df, var=None, color="full"):
         )
 
     """
+    from plotnine import (
+        aes,
+        annotate,
+        element_text,
+        geom_blank,
+        geom_density,
+        geom_point,
+        ggplot,
+        labs,
+        scale_x_continuous,
+        scale_y_continuous,
+        theme,
+        theme_void,
+    )
+    from matplotlib import gridspec
+
     if var is None:
         raise ValueError("Must provide input columns list as keyword var")
 
@@ -424,6 +441,15 @@ def plot_hists(df, out=None, color="full", **kwargs):
         )
 
     """
+    from plotnine import (
+        aes,
+        facet_wrap,
+        geom_histogram,
+        ggplot,
+        labs,
+        theme,
+    )
+
     if out is None:
         raise ValueError("Must provide input columns list as keyword out")
 
@@ -487,6 +513,21 @@ def plot_sinew_inputs(df, var=None, color="full", sweep_ind="sweep_ind"):
         )
 
     """
+    from plotnine import (
+        aes,
+        annotate,
+        element_text,
+        geom_blank,
+        geom_point,
+        ggplot,
+        guides,
+        scale_x_continuous,
+        scale_y_continuous,
+        theme,
+        theme_void,
+    )
+    from matplotlib import gridspec
+
     if var is None:
         raise ValueError("Must provide input columns list as keyword var")
     if not (color in ("full", "bw")):
@@ -626,6 +667,20 @@ def plot_sinew_outputs(
         )
 
     """
+    from plotnine import (
+        aes,
+        element_rect,
+        element_text,
+        facet_grid,
+        geom_line,
+        ggplot,
+        guides,
+        labs,
+        scale_x_continuous,
+        scale_y_continuous,
+        theme,
+    )
+
     if var is None:
         raise ValueError("Must provide input columns list as keyword arg var")
     if out is None:
@@ -767,11 +822,20 @@ pt_auto = add_pipe(plot_auto)
 def set_uqtheme():
     """Override default geometry colors
     """
+    from plotnine import geoms
+
 
     geoms.geom_histogram.DEFAULT_AES['fill'] = grey50
     geoms.geom_histogram.DEFAULT_AES['color'] = black
 
 def theme_grama():
+    from plotnine import (
+        element_rect,
+        element_text,
+        theme,
+        theme_minimal,
+    )
+
     return (
         theme_minimal()
         + theme(
@@ -786,6 +850,8 @@ def theme_grama():
     )
 
 def theme_uqbook():
+    from plotnine import theme
+
     return (
         theme_grama()
         + theme(

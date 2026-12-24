@@ -30,23 +30,6 @@ from grama import (
     theme_uqbook,
 )
 
-from plotnine import (
-    ggplot,
-    aes,
-    geom_line,
-    geom_hline,
-    geom_point,
-    element_rect,
-    facet_grid,
-    theme,
-    theme_minimal,
-    guides,
-    scale_linetype_manual,
-    scale_shape_manual,
-    scale_color_manual,
-    labs,
-    labeller,
-)
 
 ## Helper functions
 # --------------------------------------------------
@@ -150,6 +133,23 @@ def plot_xbs(df, group, var, n_side=9, n_delta=6, color="full"):
         )
 
     """
+    from plotnine import (
+        aes,
+        element_rect,
+        facet_grid,
+        geom_hline,
+        geom_line,
+        geom_point,
+        ggplot,
+        guides,
+        labeller,
+        labs,
+        scale_color_manual,
+        scale_linetype_manual,
+        scale_shape_manual,
+        theme,
+    )
+
     ## Prepare the data
     DF = Intention()
     df_batched = (
